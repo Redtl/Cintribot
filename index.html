@@ -679,6 +679,12 @@
         .editor-row-title { font-weight: 600; color: var(--text-primary); word-break: break-word; font-size: 14px; }
         .editor-row-sub { color: var(--text-secondary); font-size: 12px; margin-top: 4px; white-space: pre-wrap; line-height: 1.5; }
         .editor-footnote { margin-top: 12px; color: var(--text-tertiary); font-size: 12px; line-height: 1.5; }
+        .editor-bulk { margin-top: 16px; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; }
+        .editor-bulk-title { font-family: var(--font-heading); font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+        .editor-bulk-desc { color: var(--text-secondary); font-size: 12px; line-height: 1.5; margin-bottom: 12px; }
+        .editor-bulk-stats { margin-top: 10px; color: var(--text-tertiary); font-size: 12px; line-height: 1.5; }
+        .editor-bulk-quick { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .editor-bulk-quick .editor-btn { padding: 8px 12px; font-size: 12px; }
         .editor-card:hover { transform: none !important; }
 
         @media (prefers-reduced-motion: reduce) {
@@ -2968,7 +2974,7 @@
 
     <div class="notification" id="notification">
         <i class="fas fa-check-circle"></i>
-        <span id="notification-text">Команда скопирована!</span>
+        <span id="notification-text">"!граждане алкоголики" скопировано!</span>
     </div>
 
     
@@ -3697,7 +3703,7 @@
 /*DATA_SUFFERING_ITEMS_END*/
 
         /*DATA_META_START*/
-        let dataMeta = {"version":4,"updatedAt":"2026-12-07T21:23:29.917Z"};
+        let dataMeta = {"version":5,"updatedAt":"2026-12-07T21:32:16.706Z"};
 /*DATA_META_END*/
 
         const DRAFT_KEY = 'cintribot_data';
@@ -3803,6 +3809,13 @@
         const editorCmdAddBtn = document.getElementById('cmd-add-btn');
         const editorCmdCancelBtn = document.getElementById('cmd-cancel-btn');
         const editorCmdList = document.getElementById('cmd-list');
+        const editorCmdBulkCost = document.getElementById('cmd-bulk-cost');
+        const editorCmdBulkScope = document.getElementById('cmd-bulk-scope');
+        const editorCmdBulkApplyBtn = document.getElementById('cmd-bulk-apply-btn');
+        const editorCmdBulkStats = document.getElementById('cmd-bulk-stats');
+        const editorSuffBulkCost = document.getElementById('suff-bulk-cost');
+        const editorSuffBulkApplyBtn = document.getElementById('suff-bulk-apply-btn');
+        const editorSuffBulkStats = document.getElementById('suff-bulk-stats');
 
         const editorSongArtist = document.getElementById('song-artist');
         const editorSongName = document.getElementById('song-name');
@@ -4420,11 +4433,129 @@
                 } catch (e) { console.error(e); alert('Ошибка: ' + e.message); }
                 finally { editorCompileBtn.disabled = false; editorCompileBtn.innerHTML = originalContent; }
             });
+            function getCommandsInScope() {
+                const scope = editorCmdBulkScope ? editorCmdBulkScope.value : 'all';
+                if (scope && scope !== 'all' && commandsByCategory[scope]) return commandsByCategory[scope];
+                return Object.values(commandsByCategory).flat();
+            }
+            function refreshBulkScopeOptions() {
+                if (!editorCmdBulkScope) return;
+                const prev = editorCmdBulkScope.value || 'all';
+                editorCmdBulkScope.innerHTML = '';
+                const allOpt = document.createElement('option');
+                allOpt.value = 'all'; allOpt.textContent = 'Все команды';
+                editorCmdBulkScope.appendChild(allOpt);
+                Object.keys(commandsByCategory).sort((a, b) => a.localeCompare(b)).forEach(category => {
+                    const opt = document.createElement('option');
+                    opt.value = category; opt.textContent = category;
+                    editorCmdBulkScope.appendChild(opt);
+                });
+                editorCmdBulkScope.value = (prev !== 'all' && commandsByCategory[prev]) ? prev : 'all';
+            }
+            function refreshBulkStats() {
+                if (editorCmdBulkStats) {
+                    const all = Object.values(commandsByCategory).flat();
+                    if (!all.length) {
+                        editorCmdBulkStats.textContent = 'Команд пока нет.';
+                    } else {
+                        const counts = {};
+                        all.forEach(cmd => { const k = Number(cmd.cost) || 0; counts[k] = (counts[k] || 0) + 1; });
+                        const parts = Object.keys(counts).sort((a, b) => a - b).map(k => `${k} БУСЕК (${counts[k]} шт.)`);
+                        editorCmdBulkStats.textContent = `Всего команд: ${all.length} · Сейчас: ${parts.join(', ')}`;
+                    }
+                }
+                if (editorSuffBulkStats) {
+                    if (!sufferingItems.length) {
+                        editorSuffBulkStats.textContent = 'Челленджей пока нет.';
+                    } else {
+                        const counts = {};
+                        sufferingItems.forEach(item => { const k = String(item.cost); counts[k] = (counts[k] || 0) + 1; });
+                        const parts = Object.keys(counts).map(k => `${k} БУСЕК (${counts[k]} шт.)`);
+                        editorSuffBulkStats.textContent = `Всего челленджей: ${sufferingItems.length} · Сейчас: ${parts.join(', ')}`;
+                    }
+                }
+            }
+            function refreshBulkPanels() {
+                refreshBulkScopeOptions();
+                refreshBulkStats();
+            }
+            function afterBulkChange() {
+                prepareAllCommands();
+                renderCommands();
+                refreshAllEditorLists();
+                saveToLocalStorage();
+                if (typeof updateVersionLabel === 'function') updateVersionLabel();
+            }
+            function applyBulkCommandCost() {
+                const raw = editorCmdBulkCost ? editorCmdBulkCost.value : '';
+                const newCost = Number(raw);
+                if (raw === '' || !Number.isFinite(newCost) || newCost < 0) return alert('Укажи новую стоимость (число >= 0)');
+                const cost = Math.round(newCost);
+                const list = getCommandsInScope();
+                if (!list.length) return alert('Нет команд для изменения');
+                list.forEach(cmd => { cmd.cost = cost; });
+                if (editorCmdCost) editorCmdCost.value = String(cost);
+                afterBulkChange();
+                showNotification(`Стоимость изменена: ${list.length} команд → ${cost} БУСЕК`, 'commands');
+            }
+            function applyBulkCommandDelta(delta) {
+                const list = getCommandsInScope();
+                if (!list.length) return alert('Нет команд для изменения');
+                list.forEach(cmd => { cmd.cost = Math.max(0, (Number(cmd.cost) || 0) + delta); });
+                afterBulkChange();
+                showNotification(`Стоимость изменена: ${list.length} команд (${delta > 0 ? '+' : ''}${delta} БУСЕК)`, 'commands');
+            }
+            function applyBulkCommandMult(mult) {
+                const list = getCommandsInScope();
+                if (!list.length) return alert('Нет команд для изменения');
+                list.forEach(cmd => { cmd.cost = Math.max(0, Math.round((Number(cmd.cost) || 0) * mult)); });
+                afterBulkChange();
+                showNotification(`Стоимость изменена: ${list.length} команд (×${mult})`, 'commands');
+            }
+            function parseSuffCost(value) {
+                const n = Number(String(value).replace(/[^\d]/g, ''));
+                return Number.isFinite(n) ? n : 0;
+            }
+            function formatSuffCost(n) {
+                return Math.max(0, Math.round(n)).toLocaleString('en-US');
+            }
+            function applyBulkSufferingCost() {
+                const raw = editorSuffBulkCost ? editorSuffBulkCost.value : '';
+                const newCost = Number(raw);
+                if (raw === '' || !Number.isFinite(newCost) || newCost < 0) return alert('Укажи новую стоимость (число >= 0)');
+                if (!sufferingItems.length) return alert('Нет челленджей для изменения');
+                const formatted = formatSuffCost(newCost);
+                sufferingItems.forEach(item => { item.cost = formatted; });
+                renderSuffering();
+                refreshAllEditorLists();
+                saveToLocalStorage();
+                if (typeof updateVersionLabel === 'function') updateVersionLabel();
+                showNotification(`Стоимость изменена: ${sufferingItems.length} челленджей → ${formatted} БУСЕК`, 'suffering');
+            }
+            function applyBulkSufferingDelta(delta) {
+                if (!sufferingItems.length) return alert('Нет челленджей для изменения');
+                sufferingItems.forEach(item => { item.cost = formatSuffCost(parseSuffCost(item.cost) + delta); });
+                renderSuffering();
+                refreshAllEditorLists();
+                saveToLocalStorage();
+                if (typeof updateVersionLabel === 'function') updateVersionLabel();
+                showNotification(`Стоимость изменена: ${sufferingItems.length} челленджей (${delta > 0 ? '+' : ''}${delta} БУСЕК)`, 'suffering');
+            }
+            function applyBulkSufferingMult(mult) {
+                if (!sufferingItems.length) return alert('Нет челленджей для изменения');
+                sufferingItems.forEach(item => { item.cost = formatSuffCost(parseSuffCost(item.cost) * mult); });
+                renderSuffering();
+                refreshAllEditorLists();
+                saveToLocalStorage();
+                if (typeof updateVersionLabel === 'function') updateVersionLabel();
+                showNotification(`Стоимость изменена: ${sufferingItems.length} челленджей (×${mult})`, 'suffering');
+            }
             function refreshAllEditorLists() {
                 refreshEditorCategoryDatalist();
                 renderEditorCommandsList();
                 renderEditorSongsList();
                 renderEditorSufferingList();
+                refreshBulkPanels();
             }
             editorCmdAddBtn.addEventListener('click', addOrUpdateCommand);
             editorCmdCancelBtn.addEventListener('click', resetCommandForm);
@@ -4432,6 +4563,15 @@
             editorSongCancelBtn.addEventListener('click', resetSongForm);
             editorSuffAddBtn.addEventListener('click', addOrUpdateSuffering);
             editorSuffCancelBtn.addEventListener('click', resetSufferingForm);
+            if (editorCmdBulkApplyBtn) editorCmdBulkApplyBtn.addEventListener('click', applyBulkCommandCost);
+            if (editorCmdBulkCost) editorCmdBulkCost.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyBulkCommandCost(); } });
+            if (editorCmdBulkScope) editorCmdBulkScope.addEventListener('change', refreshBulkStats);
+            document.querySelectorAll('[data-cmd-bulk-delta]').forEach(btn => btn.addEventListener('click', () => applyBulkCommandDelta(Number(btn.getAttribute('data-cmd-bulk-delta')))));
+            document.querySelectorAll('[data-cmd-bulk-mult]').forEach(btn => btn.addEventListener('click', () => applyBulkCommandMult(Number(btn.getAttribute('data-cmd-bulk-mult')))));
+            if (editorSuffBulkApplyBtn) editorSuffBulkApplyBtn.addEventListener('click', applyBulkSufferingCost);
+            if (editorSuffBulkCost) editorSuffBulkCost.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyBulkSufferingCost(); } });
+            document.querySelectorAll('[data-suff-bulk-delta]').forEach(btn => btn.addEventListener('click', () => applyBulkSufferingDelta(Number(btn.getAttribute('data-suff-bulk-delta')))));
+            document.querySelectorAll('[data-suff-bulk-mult]').forEach(btn => btn.addEventListener('click', () => applyBulkSufferingMult(Number(btn.getAttribute('data-suff-bulk-mult')))));
             refreshAllEditorLists();
         }
 
@@ -5494,5 +5634,6 @@
   update();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5f9e271d88a2d68',t:'MTc5NTUzODczMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5f9e271d88a2d68',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a60a20f7bb1942ac',t:'MTc5NTcwOTA2NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a60a20f7bb1942ac',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5f9e271d88a2d68',t:'MTc5NTUzODczMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5f9e271d88a2d68',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a60a20f7bb1942ac',t:'MTc5NTcwOTA2NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a60a20f7bb1942ac',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;1954b47c125f43f8b4338b3c4f804e4f&quot;,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
 </body></html>
