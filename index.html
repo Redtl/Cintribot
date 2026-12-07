@@ -1892,7 +1892,7 @@
                 <button class="tab-btn active" data-tab="commands">
                     <i class="fas fa-microphone-alt"></i>
                     <span>Команды</span>
-                    <span class="price-badge">300</span>
+                    <span class="price-badge" id="commands-price-badge" aria-label="500 БУСЕК за команду">500</span>
                 </button>
                 <button class="tab-btn songs-tab" data-tab="songs">
                     <i class="fas fa-music"></i>
@@ -1902,7 +1902,7 @@
                 <button class="tab-btn suffering-tab" data-tab="suffering">
                     <i class="fas fa-skull"></i>
                     <span>Страдание</span>
-                    <span class="price-badge">1k</span>
+                    <span class="price-badge" id="suffering-price-badge">1k</span>
                 </button>
                 <button class="tab-btn games-tab" data-tab="games">
                     <i class="fas fa-gamepad"></i>
@@ -1921,7 +1921,7 @@
 
                     <h1 class="hero-title">Библиотека звуковых команд</h1>
                     <p class="hero-description">Выбирайте команды, копируйте и отправляйте в чат стрима.</p>
-                    <div class="hero-badge" style="margin-top: 20px; margin-bottom: 0;"><i class="fas fa-bolt"></i><span>300 БУСЕК за команду</span></div>
+                    <div class="hero-badge" style="margin-top: 20px; margin-bottom: 0;"><i class="fas fa-bolt"></i><span id="commands-hero-price">500 БУСЕК за команду</span></div>
 
                     <div class="hero-stickers" role="group" aria-label="Стикеры с Цинтриботом">
                         <a class="hero-sticker" href="https://t.me/addstickers/Cintribot" target="_blank" rel="noopener noreferrer" aria-label="Открыть набор стикеров в Telegram — Бусик-диджей">
@@ -2956,7 +2956,7 @@
                 <section class="hero-section">
                     <div class="hero-badge"><i class="fas fa-skull"></i><span>Страдание стримера — радость зрителя!</span></div>
                     <h1 class="hero-title">Мучительные испытания</h1>
-                    <p class="hero-description">5 минут • Не на боссов • 5 раз за стрим • 1000 БУСЕК</p>
+                    <p class="hero-description">5 минут • Не на боссов • 5 раз за стрим • <span id="suffering-hero-price">1,000 БУСЕК</span></p>
                 </section>
                 <div class="songs-grid" id="suffering-container"></div>
             </div>
@@ -2974,7 +2974,7 @@
 
     <div class="notification" id="notification">
         <i class="fas fa-check-circle"></i>
-        <span id="notification-text">Данные сохранены в localStorage!</span>
+        <span id="notification-text">Команда скопирована!</span>
     </div>
 
     
@@ -3703,7 +3703,7 @@
 /*DATA_SUFFERING_ITEMS_END*/
 
         /*DATA_META_START*/
-        let dataMeta = {"version":6,"updatedAt":"2026-12-07T21:35:55.748Z"};
+        let dataMeta = {"version":7,"updatedAt":"2026-12-07T22:17:49.833Z"};
 /*DATA_META_END*/
 
         const DRAFT_KEY = 'cintribot_data';
@@ -3870,7 +3870,43 @@
             renderCommands();
             renderSongs();
             renderSuffering();
+            updateDynamicPriceLabels();
             if (typeof refreshAllEditorLists === 'function') refreshAllEditorLists();
+        }
+        function formatDisplayedPrice(value) {
+            const n = Number(value);
+            return Number.isFinite(n) ? n.toLocaleString('en-US') : String(value);
+        }
+        function updateDynamicPriceLabels() {
+            const commandCosts = Object.values(commandsByCategory).flat()
+                .map(cmd => Number(cmd.cost)).filter(Number.isFinite).sort((a, b) => a - b);
+            const commandBadge = document.getElementById('commands-price-badge');
+            const commandHero = document.getElementById('commands-hero-price');
+            if (commandCosts.length) {
+                const min = commandCosts[0], max = commandCosts[commandCosts.length - 1];
+                const range = min === max ? formatDisplayedPrice(min) : `${formatDisplayedPrice(min)}–${formatDisplayedPrice(max)}`;
+                if (commandBadge) {
+                    commandBadge.textContent = range;
+                    commandBadge.setAttribute('aria-label', min === max ? `${range} БУСЕК за команду` : `Стоимость команд: от ${formatDisplayedPrice(min)} до ${formatDisplayedPrice(max)} БУСЕК`);
+                }
+                if (commandHero) commandHero.textContent = `${range} БУСЕК за команду`;
+            }
+            const sufferingCosts = sufferingItems.map(item => Number(String(item.cost).replace(/[^\d]/g, '')))
+                .filter(Number.isFinite).sort((a, b) => a - b);
+            const sufferingBadge = document.getElementById('suffering-price-badge');
+            const sufferingHero = document.getElementById('suffering-hero-price');
+            if (sufferingCosts.length) {
+                const min = sufferingCosts[0], max = sufferingCosts[sufferingCosts.length - 1];
+                const range = min === max ? formatDisplayedPrice(min) : `${formatDisplayedPrice(min)}–${formatDisplayedPrice(max)}`;
+                if (sufferingBadge) sufferingBadge.textContent = min === max ? formatCompactPrice(min) : range;
+                if (sufferingHero) sufferingHero.textContent = `${range} БУСЕК`;
+            }
+        }
+        function formatCompactPrice(value) {
+            const n = Number(value);
+            if (!Number.isFinite(n)) return String(value);
+            if (n >= 1000 && n % 1000 === 0) return `${n / 1000}k`;
+            return formatDisplayedPrice(n);
         }
         function updateVersionLabel() {
             const el = document.getElementById('editor-data-version');
@@ -4556,6 +4592,7 @@
                 renderEditorSongsList();
                 renderEditorSufferingList();
                 refreshBulkPanels();
+                updateDynamicPriceLabels();
             }
             editorCmdAddBtn.addEventListener('click', addOrUpdateCommand);
             editorCmdCancelBtn.addEventListener('click', resetCommandForm);
@@ -4666,6 +4703,7 @@
             renderCommands();
             renderSongs();
             renderSuffering();
+            updateDynamicPriceLabels();
             setTimeout(updateTabIndicator, 100);
             hideSplashScreen();
         }
@@ -5635,5 +5673,5 @@
 })();
 </script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5f9e271d88a2d68',t:'MTc5NTUzODczMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5f9e271d88a2d68',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a60a20f7bb1942ac',t:'MTc5NTcwOTA2NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a60a20f7bb1942ac',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;1954b47c125f43f8b4338b3c4f804e4f&quot;,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
-
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a666d4141be2e5d0',t:'MTc5NjY4MTA5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a666d4141be2e5d0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe>
 </body></html>
