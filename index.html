@@ -512,6 +512,7 @@
 
         .commands-grid { display: grid; scroll-margin-top: calc(var(--header-height) + 20px); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 28px; transition: opacity 180ms ease, transform 220ms ease, filter 180ms ease; will-change: opacity, transform, filter; }
         .commands-grid.is-switching { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+        .commands-grid:empty { display: none; }
         .command-card { opacity: 1; }
         .command-card.enter { animation: cmdEnter 420ms cubic-bezier(0.2, 0.9, 0.2, 1) both; }
         @keyframes cmdEnter { 0% { opacity: 0; transform: translateY(10px) scale(0.985); } 55% { opacity: 1; transform: translateY(-2px) scale(1.01); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
@@ -1813,7 +1814,7 @@
 
 </style>
 </head>
-<body data-theme="dark" class="">
+<body data-theme="light" class="">
     <div class="splash-screen" id="splash-screen">
         <div class="splash-content">
             <img src="https://i.ibb.co/bgNnngJg/dfg.png" alt="dfg" class="splash-logo">
@@ -1892,7 +1893,7 @@
                 <button class="tab-btn active" data-tab="commands">
                     <i class="fas fa-microphone-alt"></i>
                     <span>Команды</span>
-                    <span class="price-badge" id="commands-price-badge" aria-label="500 БУСЕК за команду">500</span>
+                    <span class="price-badge" id="commands-price-badge" aria-label="Стоимость команд: от 300 до 500 БУСЕК">300–500</span>
                 </button>
                 <button class="tab-btn songs-tab" data-tab="songs">
                     <i class="fas fa-music"></i>
@@ -1920,8 +1921,8 @@
                     <img src="https://i.ibb.co/bgNnngJg/dfg.png" alt="dfg" class="hero-logo" loading="lazy">
 
                     <h1 class="hero-title">Библиотека звуковых команд</h1>
-                    <p class="hero-description">Выбирайте команды, копируйте и отправляйте в чат стрима.</p><div class="ny-count" id="nyCount">🎄 До 2027: <b class="tick">21</b><small>дн</small><b class="tick">02</b><small>ч</small><b class="tick">47</b><small>мин</small><b class="tick">31</b><small>сек</small></div>
-                    <div class="hero-badge" style="margin-top: 20px; margin-bottom: 0;"><i class="fas fa-bolt"></i><span id="commands-hero-price">500 БУСЕК за команду</span></div>
+                    <p class="hero-description">Выбирайте команды, копируйте и отправляйте в чат стрима.</p><div class="ny-count" id="nyCount">🎄 До 2027: <b class="tick">8</b><small>дн</small><b class="tick">03</b><small>ч</small><b class="tick">48</b><small>мин</small><b class="tick">21</b><small>сек</small></div>
+                    <div class="hero-badge" style="margin-top: 20px; margin-bottom: 0;"><i class="fas fa-bolt"></i><span id="commands-hero-price">300–500 БУСЕК за команду</span></div>
 
                     <div class="hero-stickers" role="group" aria-label="Стикеры с Цинтриботом">
                         <a class="hero-sticker" href="https://t.me/addstickers/Cintribot" target="_blank" rel="noopener noreferrer" aria-label="Открыть набор стикеров в Telegram — Бусик-диджей">
@@ -2974,7 +2975,7 @@
 
     <div class="notification" id="notification">
         <i class="fas fa-check-circle"></i>
-        <span id="notification-text">Команда "!мы в дерьме" добавлена в "🙈 Фиаско"</span>
+        <span id="notification-text">"!ералаш" скопировано!</span>
     </div>
 
     
@@ -2990,385 +2991,420 @@
                 {
                         "name": "!здравствуйте",
                         "description": "Голодные игры",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!день добрый",
                         "description": "Джек Воробей",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!здарова братья",
                         "description": "Бригада",
-                        "cost": 500
+                        "cost": 300
+                },
+                {
+                        "name": "!ау",
+                        "description": "Классическое приветствие",
+                        "cost": 300
                 },
                 {
                         "name": "!конишуа",
                         "description": "Комиссар Жобер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!граждане алкоголики",
                         "description": "Операция 'Ы'",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!чем могу служить",
                         "description": "Джаффар 'Алладин'",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!маза фака",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!здарова бандиты",
                         "description": "'Брат'",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!здарова братиш",
                         "description": "торчок Валера",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!суету навести",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 }
         ],
         "🎮 S.T.A.L.K.E.R.": [
                 {
                         "name": "!бабу бы",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!гони две сотни",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!жрать охота",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!как дела сталкер",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!колеса катит",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!маслину поймал",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!молодец",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!не хочу разговаривать",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!удачной охоты",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!фраер не пугайся",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
-                        "name": "!хавать охота",
+                        "name": "!хвать охота",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
-                        "name": "!херачь их",
+                        "name": "!черичь их",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!хороший товар",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!чики брики",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!что принес и вали",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
-                        "name": "!эх за душу",
+                        "name": "!ах за душу",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!я не понял",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!я один тупой",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
+                },
+                {
+                        "name": "!хавать охота",
+                        "description": "Сталкер",
+                        "cost": 300
+                },
+                {
+                        "name": "!херачь их",
+                        "description": "Сталкер",
+                        "cost": 300
+                },
+                {
+                        "name": "!эх за душу",
+                        "description": "Сталкер",
+                        "cost": 300
                 }
         ],
         "👑 Мои": [
                 {
                         "name": "!опа здрасти",
                         "description": "приветствие",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!Госпади",
                         "description": "удивление",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!лайкос кокос",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!алигофрен",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!я обсикалась",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!я же королева",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!бриллианты",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!бомжа пробовала",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!танцуют все",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!слоумо",
                         "description": "Замедление",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!деньжата посыпались",
                         "description": "Звук денег",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!стелс",
                         "description": "Скрытность",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!у меня встал",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 }
         ],
         "💪 Боевой настрой": [
                 {
                         "name": "!чики брики",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!маслину поймал",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!молодец",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!и восстали машины",
                         "description": "Терминатор",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!Snoop Dogg",
                         "description": "ла-ла-ла",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!он улетел",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!беги ска",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!дробовик",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!стволы для лохов",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!ублюдок мать твою",
                         "description": "озвучка 90-х",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!fatality",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!finish him",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!fight",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
+                },
+                {
+                        "name": "!round one",
+                        "description": "",
+                        "cost": 300
                 },
                 {
                         "name": "!28 ударов ножом",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!получить пи",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!пришел увидел",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!ебанько",
                         "description": "Ведьмак 3",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!не научитесь",
                         "description": "Ведьмак 3",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!дрын",
                         "description": "Оружие",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
-                        "name": "!поле чудес",
+                        "name": "!pole чудес",
                         "description": "При победе",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!Корбен детка",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
+                },
+                {
+                        "name": "!поле чудес",
+                        "description": "При победе",
+                        "cost": 300
                 }
         ],
         "🙈 Фиаско": [
                 {
                         "name": "!все спиздили",
                         "description": "Леон Кеннеди",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!шеф всё пропало",
                         "description": "Бриллиантовая Рука",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!какая отвратительная рожа",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!ай мля",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!никак не научитесь",
                         "description": "Ведьмак",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!ну и пожалуйста",
                         "description": "мемный кот",
-                        "cost": 500
+                        "cost": 300
+                },
+                {
+                        "name": "!oh shit",
+                        "description": "",
+                        "cost": 300
                 },
                 {
                         "name": "!ты туда не ходи",
                         "description": "Джентельмены удачи",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!хьюстон",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!ералаш",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!наши полномочия",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!ну нахер",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!да что ты несешь",
-                        "description": "кино \"Банды Нью-Йорка\"",
-                        "cost": 500
+                        "description": "",
+                        "cost": 300
                 },
                 {
                         "name": "!нас наепали",
-                        "description": "Культовый мем",
-                        "cost": 500
+                        "description": "",
+                        "cost": 300
                 },
                 {
                         "name": "!так можно было",
@@ -3385,92 +3421,97 @@
                 {
                         "name": "!зажги туши",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!Ламберт",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!что такое безумие",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!смекаешь",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!текнолоджия",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!сколько",
                         "description": "кофе 36 гривен",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!жизнь одна кайфуйте",
                         "description": "Бузова",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!я сам решу",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!шинима куйня",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!вот это поворот",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!по новой Миша",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!ля ты крыса",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!ничего страшного",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!очень страшно",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!немножко страшно",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
-                        "name": "!ибрагим",
-                        "description": "Мем с кандибобером",
-                        "cost": 500
-                },
-                {
-                        "name": "!куета",
-                        "description": "Куплинов",
-                        "cost": 500
+                        "name": "!10000 лет",
+                        "description": "",
+                        "cost": 300
                 },
                 {
                         "name": "!я прошла",
-                        "description": "Мем с кандибобером",
-                        "cost": 500
+                        "description": "",
+                        "cost": 300
+                },
+                {
+                        "name": "!ибрагим",
+                        "description": "",
+                        "cost": 300
+                },
+                {
+                        "name": "!куета",
+                        "description": "",
+                        "cost": 300
                 },
                 {
                         "name": "!ломал стекло",
@@ -3482,103 +3523,108 @@
                 {
                         "name": "!чудесно пахнешь",
                         "description": "Ведьмак и Йен",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!оу е",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!твое слово пупсик",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!ути пути",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 }
         ],
         "💰 Донатики": [
                 {
                         "name": "!гони две сотни",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!сколько",
                         "description": "кофе 36 гривен",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!давай червонец",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 }
         ],
         "🍳 Перерывчик": [
                 {
                         "name": "!жрать охота",
                         "description": "Сталкер",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!мы кушаем",
                         "description": "Warcraft",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!ужин",
                         "description": "Джентельмены удачи",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!кто не работает тот ест",
                         "description": "Приключения Шурика",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!садитесь жрать пожалуйста",
                         "description": "Джентельмены удачи",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!пельмени всему голова",
                         "description": "Особенности нац. рыбалки",
-                        "cost": 500
+                        "cost": 300
+                },
+                {
+                        "name": "!сыыыр",
+                        "description": "Чип и Дейл",
+                        "cost": 300
                 },
                 {
                         "name": "!давай мяса",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 }
         ],
         "💋 Завершение": [
                 {
                         "name": "!асталависта",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!кина не будет",
                         "description": "Джентельмены удачи",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!улыбаемся и машем",
                         "description": "Мадагаскар",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!всем пока",
                         "description": "мем",
-                        "cost": 500
+                        "cost": 300
                 },
                 {
                         "name": "!скоро встретимся",
                         "description": "",
-                        "cost": 500
+                        "cost": 300
                 }
         ]
 };
@@ -3601,10 +3647,6 @@
         {
                 "artist": "ВИА-Гра",
                 "name": "Попытка №5"
-        },
-        {
-                "artist": "Градусы",
-                "name": "Голая"
         },
         {
                 "artist": "Жуки",
@@ -3708,7 +3750,7 @@
 /*DATA_SUFFERING_ITEMS_END*/
 
         /*DATA_META_START*/
-        let dataMeta = {"version":10,"updatedAt":"2026-12-10T16:12:28.511Z"};
+        let dataMeta = {"version":23,"updatedAt":"2026-12-23T15:11:47.871Z"};
 /*DATA_META_END*/
 
         const DRAFT_KEY = 'cintribot_data';
@@ -3837,7 +3879,7 @@
         const editorSuffCancelBtn = document.getElementById('suff-cancel-btn');
         const editorSuffList = document.getElementById('suff-list');
 
-        let activeCategoryFilter = "Все";
+        let activeCategoryFilter = null;
         let searchQuery = "";
         let allCommands = [];
         let currentTab = 'commands';
@@ -3867,7 +3909,7 @@
         function rerenderAllData() {
             prepareAllCommands();
             prepareSongs();
-            if (activeCategoryFilter !== "Все" && !commandsByCategory[activeCategoryFilter]) activeCategoryFilter = "Все";
+            if (activeCategoryFilter && !commandsByCategory[activeCategoryFilter]) activeCategoryFilter = null;
             searchQuery = "";
             if (typeof searchBox !== 'undefined' && searchBox) searchBox.value = '';
             initCategories();
@@ -4019,11 +4061,7 @@
                 if (editingCommand && editingCommand.ref === removed) resetCommandForm();
                 prepareAllCommands();
                 if (activeCategoryFilter === category) {
-                    activeCategoryFilter = "Все";
-                    document.querySelectorAll('.category-tag').forEach(t => {
-                        t.classList.remove('active');
-                        if (t.getAttribute('data-category') === "Все") t.classList.add('active');
-                    });
+                    activeCategoryFilter = null;
                 }
                 searchQuery = ""; initCategories(); renderCommands();
                 refreshAllEditorLists(); saveToLocalStorage();
@@ -4089,20 +4127,8 @@
                     commandsByCategory[category].push({ name, description, cost });
                 }
                 prepareAllCommands(); searchQuery = "";
-                if (!commandsByCategory[activeCategoryFilter] && activeCategoryFilter !== "Все") activeCategoryFilter = "Все";
+                if (activeCategoryFilter && !commandsByCategory[activeCategoryFilter]) activeCategoryFilter = null;
                 initCategories();
-                document.querySelectorAll('.category-tag').forEach(t => {
-                    t.classList.remove('active');
-                    if (t.getAttribute('data-category') === activeCategoryFilter) t.classList.add('active');
-                });
-                const activeExists = document.querySelector('.category-tag.active');
-                if (!activeExists) {
-                    activeCategoryFilter = "Все";
-                    document.querySelectorAll('.category-tag').forEach(t => {
-                        t.classList.remove('active');
-                        if (t.getAttribute('data-category') === "Все") t.classList.add('active');
-                    });
-                }
                 renderCommands(); refreshAllEditorLists(); saveToLocalStorage();
                 editorCmdName.value = ''; editorCmdDescription.value = '';
                 if (!editingCommand) showNotification(`Команда "${name}" добавлена в "${category}"`, 'commands');
@@ -4756,10 +4782,8 @@
         }
         function initCategories() {
             categoriesTabs.innerHTML = '';
-            const allTab = createCategoryTag("Все", "active");
-            categoriesTabs.appendChild(allTab);
             Object.keys(commandsByCategory).sort((a, b) => a.localeCompare(b)).forEach(category => {
-                const tab = createCategoryTag(category, "");
+                const tab = createCategoryTag(category, category === activeCategoryFilter ? "active" : "");
                 categoriesTabs.appendChild(tab);
             });
             document.querySelectorAll('.category-tag').forEach((el, i) => revealElement(el, 900 + i * 40));
@@ -4772,17 +4796,25 @@
             tag.addEventListener('click', handleCategoryClick);
             return tag;
         }
+        let categorySwitchTimer = null;
         function handleCategoryClick(e) {
-            const category = e.currentTarget.getAttribute('data-category');
-            if (category === activeCategoryFilter) return;
+            const clickedTag = e.currentTarget;
+            const category = clickedTag.getAttribute('data-category');
+            const isClosing = category === activeCategoryFilter;
             document.querySelectorAll('.category-tag').forEach(t => t.classList.remove('active'));
-            e.currentTarget.classList.add('active');
-            try { e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
-            if (searchQuery) { searchBox.value = ""; searchQuery = ""; }
+            if (!isClosing) {
+                clickedTag.classList.add('active');
+                try { clickedTag.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
+            }
+            if (searchQuery) {
+                searchQuery = "";
+                if (searchBox) searchBox.value = "";
+            }
+            clearTimeout(categorySwitchTimer);
             if (commandsContainer) commandsContainer.classList.add('is-switching');
-            setTimeout(() => {
-                activeCategoryFilter = category;
-                renderCommands(true);
+            categorySwitchTimer = setTimeout(() => {
+                activeCategoryFilter = isClosing ? null : category;
+                renderCommands(!isClosing);
                 requestAnimationFrame(() => { if (commandsContainer) commandsContainer.classList.remove('is-switching'); });
             }, 170);
         }
@@ -4795,13 +4827,11 @@
                     (command.description && command.description.toLowerCase().includes(searchQuery.toLowerCase()))
                 );
                 noResults.style.display = commandsToDisplay.length === 0 ? 'block' : 'none';
-            } else if (activeCategoryFilter === "Все") {
-                commandsToDisplay = allCommands;
+            } else if (activeCategoryFilter && commandsByCategory[activeCategoryFilter]) {
+                commandsToDisplay = [...commandsByCategory[activeCategoryFilter]].sort((a, b) => a.name.localeCompare(b.name));
                 noResults.style.display = 'none';
             } else {
-                commandsToDisplay = commandsByCategory[activeCategoryFilter];
-                if (commandsToDisplay) commandsToDisplay = [...commandsToDisplay].sort((a, b) => a.name.localeCompare(b.name));
-                else commandsToDisplay = [];
+                commandsToDisplay = [];
                 noResults.style.display = 'none';
             }
             commandsToDisplay.forEach((command, idx) => {
@@ -4811,7 +4841,7 @@
                 commandCard.setAttribute('role', 'button');
                 commandCard.setAttribute('aria-label', `Команда: ${command.name}. ${command.description || 'Нет описания'}`);
                 commandCard.setAttribute('tabindex', '0');
-                const categoryLabel = activeCategoryFilter === "Все" || searchQuery ? `<div class="command-category">${command.category}</div>` : '';
+                const categoryLabel = searchQuery ? `<div class="command-category">${command.category}</div>` : '';
                 commandCard.innerHTML = `
                     <div class="command-header">
                         <div class="command-name">${command.name}</div>
@@ -4924,15 +4954,7 @@
         }
         function handleSearch() {
             searchQuery = searchBox.value.trim();
-            if (!searchQuery) { renderCommands(false); return; }
-            if (activeCategoryFilter !== "Все") {
-                document.querySelectorAll('.category-tag').forEach(t => {
-                    t.classList.remove('active');
-                    if (t.getAttribute('data-category') === "Все") t.classList.add('active');
-                });
-                activeCategoryFilter = "Все";
-            }
-            renderCommands(true);
+            renderCommands(Boolean(searchQuery));
         }
         function copyToClipboard(text) {
             if (navigator.clipboard && window.isSecureContext) {
@@ -5845,7 +5867,7 @@ html.ny-lite .ny-hat{animation:none;transform:rotate(-16deg)}
 html.ny-lite .ny-tree,html.ny-lite .ny-gifts{filter:none}
 html.ny-lite .ny-greet{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,8,14,.6)}
 </style>
-<canvas id="nySnow" class="ny-layer" width="1920" height="945" style="width: 1920px; height: 945px;"></canvas><canvas id="nyFx" class="ny-layer" width="1920" height="945" style="width: 1920px; height: 945px;"></canvas>
+<canvas id="nySnow" class="ny-layer" width="1920" height="952" style="width: 1920px; height: 952px;"></canvas><canvas id="nyFx" class="ny-layer" width="1920" height="952" style="width: 1920px; height: 952px;"></canvas>
 <div class="ny-garland"></div>
 <div class="ny-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="ny-wrap" id="nyWrap"><div class="ny-orn" style="left: 3%; --len: 90px; --sz: 46px; --d: 0.00s; --t: 3.00s;"><div class="ny-bob"><img src="data:image/webp;base64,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" alt="" draggable="false"></div></div><div class="ny-orn" style="left: 8%; --len: 150px; --sz: 54px; --d: 0.73s; --t: 3.41s;"><div class="ny-bob"><div class="ny-spin"></div></div></div><div class="ny-orn" style="left: 14%; --len: 70px; --sz: 40px; --d: 1.46s; --t: 3.82s;"><div class="ny-bob"><img src="data:image/webp;base64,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" alt="" draggable="false"></div></div><div class="ny-orn ny-m-hide" style="left: 50%; --len: 60px; --sz: 58px; --d: 2.19s; --t: 3.03s;"><div class="ny-bob"><img src="data:image/webp;base64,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" alt="" draggable="false"></div></div><div class="ny-orn" style="left: 86%; --len: 70px; --sz: 40px; --d: 2.92s; --t: 3.44s;"><div class="ny-bob"><img src="data:image/webp;base64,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" alt="" draggable="false"></div></div><div class="ny-orn" style="left: 92%; --len: 150px; --sz: 54px; --d: 0.65s; --t: 3.85s;"><div class="ny-bob"><div class="ny-spin"></div></div></div><div class="ny-orn" style="left: 97%; --len: 90px; --sz: 46px; --d: 1.38s; --t: 3.06s;"><div class="ny-bob"><img src="data:image/webp;base64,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" alt="" draggable="false"></div></div></div>
@@ -5994,7 +6016,7 @@ html.ny-lite .ny-led-face{filter:none!important}
 @media(max-width:700px){.ny-led{right:auto;left:50%;width:90vw;top:70%;transform:translate(-50%,-50%)}html.ny-in .ny-led{opacity:.4}}
 @media(prefers-reduced-motion:reduce){.ny-led-face{transition:none}.ny-led-face.sw{animation:none}}
 </style>
-<div class="ny-led" aria-hidden="true"><div class="ny-led-face sw" id="nyLedFace" style="background-position: 0% 0%; --led: #0dd1ff; transform: translate3d(-10.731%, 10.444%, 0px);"></div></div>
+<div class="ny-led" aria-hidden="true"><div class="ny-led-face sw" id="nyLedFace" style="background-position: 0% 0%; --led: #0dd1ff; transform: translate3d(-15.403%, 10.323%, 0px);"></div></div>
 <script>
 (function(){
 'use strict';
