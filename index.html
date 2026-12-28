@@ -1894,7 +1894,7 @@
                     <img src="https://i.ibb.co/bgNnngJg/dfg.png" alt="dfg" class="hero-logo" loading="lazy">
 
                     <h1 class="hero-title">Библиотека звуковых команд</h1>
-                    <p class="hero-description">Выбирайте команды, копируйте и отправляйте в чат стрима.</p><div class="ny-count" id="nyCount">🎄 До 2027: <b class="tick">3</b><small>дн</small><b class="tick">03</b><small>ч</small><b class="tick">15</b><small>мин</small><b class="tick">12</b><small>сек</small></div>
+                    <p class="hero-description">Выбирайте команды, копируйте и отправляйте в чат стрима.</p><div class="ny-count" id="nyCount">🎄 До 2027: <b class="tick">3</b><small>дн</small><b class="tick">03</b><small>ч</small><b class="tick">01</b><small>мин</small><b class="tick">49</b><small>сек</small></div>
                     <div class="hero-badge" style="margin-top: 20px; margin-bottom: 0;"><i class="fas fa-bolt"></i><span id="commands-hero-price">500 БУСЕК за команду</span></div>
 
                     <div class="hero-stickers" role="group" aria-label="Стикеры с Цинтриботом">
@@ -1913,7 +1913,7 @@
             </div>
             <div class="tabs-wrap">
             <div class="tabs-nav" id="tabs-nav">
-                <div class="tab-indicator" id="tab-indicator" style="transform: translateX(1px); width: 287px;"></div>
+                <div class="tab-indicator" id="tab-indicator" style="transform: translateX(1px); width: 385.328px;"></div>
                 <button class="tab-btn active" data-tab="commands">
                     <i class="fas fa-microphone-alt"></i>
                     <span>Команды</span>
@@ -1923,11 +1923,6 @@
                     <i class="fas fa-music"></i>
                     <span>Песни</span>
                     <span class="price-badge">40k</span>
-                </button>
-                <button class="tab-btn suffering-tab" data-tab="suffering">
-                    <i class="fas fa-skull"></i>
-                    <span>Страдание</span>
-                    <span class="price-badge" id="suffering-price-badge">1k</span>
                 </button>
                 <button class="tab-btn games-tab" data-tab="games">
                     <i class="fas fa-gamepad"></i>
@@ -2951,14 +2946,6 @@
                 <p class="games-source">Плейлисты загружены с <a href="https://www.youtube.com/@Cintriyka/playlists" target="_blank" rel="noopener noreferrer">YouTube-канала Цинтрийки</a>.</p>
             </div>
 
-            <div class="tab-content" id="suffering-tab">
-                <section class="hero-section">
-                    <div class="hero-badge"><i class="fas fa-skull"></i><span>Страдание стримера — радость зрителя!</span></div>
-                    <h1 class="hero-title">Мучительные испытания</h1>
-                    <p class="hero-description">5 минут • Не на боссов • 5 раз за стрим • <span id="suffering-hero-price">1,000 БУСЕК</span></p>
-                </section>
-                <div class="songs-grid" id="suffering-container"></div>
-            </div>
         </div>
     </main>
 
@@ -2973,7 +2960,7 @@
 
     <div class="notification" id="notification">
         <i class="fas fa-check-circle"></i>
-        <span id="notification-text">Публикация отменена</span>
+        <span id="notification-text">Стоимость изменена: 105 команд → 500 БУСЕК</span>
     </div>
 
     
@@ -3657,7 +3644,7 @@
 /*DATA_SUFFERING_ITEMS_END*/
 
         /*DATA_META_START*/
-        let dataMeta = {"version":1,"updatedAt":"2026-12-28T15:44:47.549Z"};
+        let dataMeta = {"version":2,"updatedAt":"2026-12-28T15:58:10.533Z"};
 /*DATA_META_END*/
 
         const DRAFT_KEY = 'cintribot_data';
@@ -4993,6 +4980,7 @@
             });
         }
         function renderSuffering() {
+            if (!sufferingContainer) return;
             sufferingContainer.innerHTML = '';
             sufferingItems.forEach((item) => {
                 const card = document.createElement('div');
@@ -6432,7 +6420,7 @@ html.ny-lite .ny-led-face{filter:none!important}
 @media(max-width:700px){.ny-led{right:auto;left:50%;width:90vw;top:70%;transform:translate(-50%,-50%)}html.ny-in .ny-led{opacity:.4}}
 @media(prefers-reduced-motion:reduce){.ny-led-face{transition:none}.ny-led-face.sw{animation:none}}
 </style>
-<div class="ny-led" aria-hidden="true"><div class="ny-led-face sw" id="nyLedFace" style="background-position: 0% 20%; --led: #1aff8c; transform: translate3d(-12.97%, 8.316%, 0px);"></div></div>
+<div class="ny-led" aria-hidden="true"><div class="ny-led-face sw" id="nyLedFace" style="background-position: 0% 20%; --led: #1aff8c; transform: translate3d(-10.953%, 7.051%, 0px);"></div></div>
 <script>
 (function(){
 'use strict';
