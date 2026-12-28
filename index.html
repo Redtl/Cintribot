@@ -1921,7 +1921,7 @@
                     <img src="https://i.ibb.co/bgNnngJg/dfg.png" alt="dfg" class="hero-logo" loading="lazy">
 
                     <h1 class="hero-title">Библиотека звуковых команд</h1>
-                    <p class="hero-description">Выбирайте команды, копируйте и отправляйте в чат стрима.</p><div class="ny-count" id="nyCount">🎄 До 2027: <b class="tick">3</b><small>дн</small><b class="tick">07</b><small>ч</small><b class="tick">02</b><small>мин</small><b class="tick">08</b><small>сек</small></div>
+                    <p class="hero-description">Выбирайте команды, копируйте и отправляйте в чат стрима.</p><div class="ny-count" id="nyCount">🎄 До 2027: <b class="tick">3</b><small>дн</small><b class="tick">06</b><small>ч</small><b class="tick">59</b><small>мин</small><b class="tick">19</b><small>сек</small></div>
                     <div class="hero-badge" style="margin-top: 20px; margin-bottom: 0;"><i class="fas fa-bolt"></i><span id="commands-hero-price">500 БУСЕК за команду</span></div>
 
                     <div class="hero-stickers" role="group" aria-label="Стикеры с Цинтриботом">
@@ -2975,7 +2975,7 @@
 
     <div class="notification" id="notification">
         <i class="fas fa-check-circle"></i>
-        <span id="notification-text">Стоимость изменена: 111 команд → 500 БУСЕК</span>
+        <span id="notification-text">Команда скопирована!</span>
     </div>
 
     
@@ -3637,14 +3637,6 @@
                 "name": "Мама-папа"
         },
         {
-                "artist": "Алсу",
-                "name": "Весна"
-        },
-        {
-                "artist": "Алсу",
-                "name": "Зимний сон"
-        },
-        {
                 "artist": "Антон Токарев",
                 "name": "Седьмой лепесток"
         },
@@ -3655,10 +3647,6 @@
         {
                 "artist": "ВИА-Гра",
                 "name": "Попытка №5"
-        },
-        {
-                "artist": "Градусы",
-                "name": "Голая"
         },
         {
                 "artist": "Жуки",
@@ -3686,10 +3674,6 @@
         },
         {
                 "artist": "Лобода",
-                "name": "Твои глаза"
-        },
-        {
-                "artist": "Лобода",
                 "name": "Пуля-дура"
         },
         {
@@ -3699,10 +3683,6 @@
         {
                 "artist": "Меладзе",
                 "name": "Текила-любовь"
-        },
-        {
-                "artist": "Мраж",
-                "name": "Музыка нас связала"
         },
         {
                 "artist": "Мумий-Тролль",
@@ -3770,7 +3750,7 @@
 /*DATA_SUFFERING_ITEMS_END*/
 
         /*DATA_META_START*/
-        let dataMeta = {"version":25,"updatedAt":"2026-12-28T11:58:28.853Z"};
+        let dataMeta = {"version":25,"updatedAt":"2026-12-28T12:00:40.572Z"};
 /*DATA_META_END*/
 
         const DRAFT_KEY = 'cintribot_data';
@@ -4808,90 +4788,12 @@
             });
             document.querySelectorAll('.category-tag').forEach((el, i) => revealElement(el, 900 + i * 40));
         }
-        const CATEGORY_ART_FALLBACK = {
-            background: 'linear-gradient(140deg,#5C5666,#A79FB2)',
-            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8l2 4.9 5 1.5-4 3.6 1 5.2L12 16.4 8 19l1-5.2-4-3.6 5-1.5Z"/></svg>'
-        };
-        const CATEGORY_ART = [
-            {
-                match: /привет/i,
-                background: 'linear-gradient(140deg,#7C5CD6,#C4A5F5)',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 12.4V7.9a1.4 1.4 0 0 1 2.8 0v3.4"/><path d="M10.2 11.2V6a1.4 1.4 0 0 1 2.8 0v5"/><path d="M13 11.2V7a1.4 1.4 0 0 1 2.8 0v4.6"/><path d="M15.8 11.4V9.3a1.4 1.4 0 0 1 2.8 0v4.3c0 3.9-2.6 6.5-6.2 6.5-3 0-4.9-1.7-5.7-4.3l-1-3.5a1.4 1.4 0 0 1 2.6-.9l1 2.4"/><path d="M3.4 4.6l1.1 1.1M3.6 8.2h1.5"/></svg>'
-            },
-            {
-                match: /stalker|сталкер/i,
-                background: 'linear-gradient(140deg,#3F7A4C,#8FC48A)',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 9.6c0-3 3.2-5.2 7.2-5.2s7.2 2.2 7.2 5.2v3.2c0 3.8-3.1 6.8-7.2 6.8s-7.2-3-7.2-6.8Z"/><circle cx="9.2" cy="10" r="1.7"/><circle cx="14.8" cy="10" r="1.7"/><path d="M9.6 15.6h4.8"/></svg>'
-            },
-            {
-                match: /мои/i,
-                background: 'linear-gradient(140deg,#B48A2E,#EBCB78)',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 18.4h14.8"/><path d="M5.8 8.6l3.1 2.9L12 6.2l3.1 5.3 3.1-2.9-1.2 8.4H7Z"/></svg>'
-            },
-            {
-                match: /боевой/i,
-                background: 'linear-gradient(140deg,#C4553F,#F0A17C)',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.4c3.4 4 5.4 5.6 5.4 9.2a5.6 5.6 0 0 1-11.2 0c0-2.2 1.1-3.5 2.3-4.6.4 1.5 1.3 2.3 2.5 2.5-1-2.6-.5-4.8 1-7.1Z"/></svg>'
-            },
-            {
-                match: /фиаско/i,
-                background: 'linear-gradient(140deg,#5C6178,#9AA3C0)',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.6"/><path d="M9.1 10.4c.6-.9 1.6-.9 2.2 0M12.7 10.4c.6-.9 1.6-.9 2.2 0"/><path d="M9.4 15.2c1.6-1.3 3.6-1.3 5.2 0"/></svg>'
-            },
-            {
-                match: /нетлен/i,
-                background: 'linear-gradient(140deg,#2F7F8C,#7FC5CE)',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.4 6.9 19.1l1-5.7-4.1-4 5.7-.8Z"/></svg>'
-            },
-            {
-                match: /приятн/i,
-                background: 'linear-gradient(140deg,#C94E7C,#F2A0BD)',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 19.4S4.6 15.5 4.6 10.6A3.7 3.7 0 0 1 11.2 8.3a3.7 3.7 0 0 1 6.6 2.3c0 4.9-6.6 8.8-6.6 8.8Z"/><path d="M18.6 4.2v2.6M17.3 5.5h2.6"/></svg>'
-            },
-            {
-                match: /донат/i,
-                background: 'linear-gradient(140deg,#3F8E63,#9BD9A8)',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.8"/><path d="M12.4 8v8"/><path d="M9.8 9.2h3.6a1.9 1.9 0 0 1 0 3.8H9.8"/><path d="M9.8 13h4.8"/></svg>'
-            },
-            {
-                match: /перерыв/i,
-                background: 'linear-gradient(140deg,#D08A2A,#F4CE85)',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.6h10.2a3.2 3.2 0 0 1 0 6.4H7.2A3.2 3.2 0 0 1 4 16.8Z"/><path d="M17.4 16.8h3.2"/><path d="M7.2 10c0-1 .9-1.4.9-2.4M10.4 10c0-1 .9-1.4.9-2.4M13.6 10c0-1 .9-1.4.9-2.4"/></svg>'
-            },
-            {
-                match: /завершен/i,
-                background: 'linear-gradient(140deg,#B33654,#EE8CA0)',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.4c2.4-3 5.1-4.6 8-4.6s5.6 1.6 8 4.6c-2.4 2.7-5.1 4.1-8 4.1s-5.6-1.4-8-4.1Z"/><path d="M8.4 12.4h7.2"/></svg>'
-            }
-        ];
-        function categoryArtFor(name) {
-            const found = CATEGORY_ART.find(item => item.match.test(name));
-            return found || CATEGORY_ART_FALLBACK;
-        }
         function createCategoryTag(name, extraClass = "") {
             const tag = document.createElement('div');
             tag.className = `category-tag ${extraClass}`;
+            tag.textContent = name;
             tag.setAttribute('data-category', name);
-            tag.setAttribute('role', 'button');
-            tag.setAttribute('tabindex', '0');
-            const art = categoryArtFor(name);
-            const artEl = document.createElement('span');
-            artEl.className = 'cat-art';
-            artEl.style.background = art.background;
-            artEl.setAttribute('aria-hidden', 'true');
-            artEl.innerHTML = art.svg;
-            const label = document.createElement('span');
-            label.className = 'cat-label';
-            label.textContent = name.replace(/^[^\p{L}\p{N}]+/u, '') || name;
-            tag.appendChild(artEl);
-            tag.appendChild(label);
             tag.addEventListener('click', handleCategoryClick);
-            tag.addEventListener('keydown', event => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    tag.click();
-                }
-            });
             return tag;
         }
         let categorySwitchTimer = null;
@@ -6100,76 +6002,6 @@ gr.addEventListener('click',function(e){if(e.target===gr||e.target.closest('butt
 </script>
 <!-- ===== /NEW YEAR 2027 DECOR ===== -->
 
-<style id="category-cards-style">
-/* Крупные кнопки категорий с иллюстрациями */
-.categories {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-    gap: 12px !important;
-    flex-wrap: wrap;
-    overflow: visible !important;
-    scroll-snap-type: none !important;
-    margin: 0 0 26px !important;
-    padding: 0 !important;
-}
-.category-tag {
-    display: flex !important;
-    align-items: center;
-    gap: 12px;
-    min-height: 78px;
-    padding: 12px 16px 12px 12px !important;
-    border-radius: 20px !important;
-    font-size: 14.5px !important;
-    font-weight: 600 !important;
-    line-height: 1.25;
-    text-align: left;
-    white-space: normal;
-    scroll-snap-align: none !important;
-    transition: transform .28s cubic-bezier(.3,1.1,.4,1), background-color .3s, box-shadow .3s, border-color .3s, color .2s !important;
-}
-.category-tag:hover { transform: translateY(-3px) !important; }
-.category-tag:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-.cat-art {
-    position: relative;
-    flex: 0 0 auto;
-    width: 52px;
-    height: 52px;
-    display: grid;
-    place-items: center;
-    border-radius: 15px;
-    color: #fff;
-    overflow: hidden;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 8px 16px -8px rgba(43,37,49,.55);
-    transition: transform .3s ease;
-}
-.cat-art::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(120% 90% at 22% 0%, rgba(255,255,255,.5), transparent 62%);
-    pointer-events: none;
-}
-.cat-art svg {
-    position: relative;
-    z-index: 1;
-    width: 29px;
-    height: 29px;
-    transition: transform .35s cubic-bezier(.3,1.3,.4,1);
-}
-.category-tag:hover .cat-art svg { transform: scale(1.09) rotate(-5deg); }
-.cat-label { display: block; overflow-wrap: anywhere; }
-.category-tag.active .cat-art {
-    background: rgba(255,255,255,.18) !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.28);
-}
-@media (max-width: 700px) {
-    .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px !important; }
-    .category-tag { min-height: 68px; gap: 10px; padding: 10px 12px 10px 10px !important; font-size: 13px !important; }
-    .cat-art { width: 42px; height: 42px; border-radius: 13px; }
-    .cat-art svg { width: 24px; height: 24px; }
-}
-</style>
-
 <!-- ===== ROBOT LED FACE (Blender · Robot LED Face addon) ===== -->
 <style>
 .ny-led{position:fixed;right:max(-2vw,calc((100vw - 1400px)/2 - 120px));top:64%;width:clamp(280px,34vw,520px);aspect-ratio:336/192;transform:translateY(-50%);z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;contain:layout paint style}
@@ -6184,7 +6016,7 @@ html.ny-lite .ny-led-face{filter:none!important}
 @media(max-width:700px){.ny-led{right:auto;left:50%;width:90vw;top:70%;transform:translate(-50%,-50%)}html.ny-in .ny-led{opacity:.4}}
 @media(prefers-reduced-motion:reduce){.ny-led-face{transition:none}.ny-led-face.sw{animation:none}}
 </style>
-<div class="ny-led" aria-hidden="true"><div class="ny-led-face sw" id="nyLedFace" style="background-position: 0% 40%; --led: #ffd11a; transform: translate3d(1.546%, 15.305%, 0px);"></div></div>
+<div class="ny-led" aria-hidden="true"><div class="ny-led-face sw" id="nyLedFace" style="background-position: 0% 20%; --led: #1aff8c; transform: translate3d(-8.48%, 8.167%, 0px);"></div></div>
 <script>
 (function(){
 'use strict';
