@@ -1511,6 +1511,8 @@
         .games-empty { padding:34px 16px; text-align:center; color:var(--text-secondary); }
         .games-source { margin:22px 0 0; text-align:center; color:var(--text-tertiary); font-size:12px; }
         .games-source a { color:var(--danger-light); text-decoration:none; font-weight:600; }
+        .games-sync { white-space:nowrap; }
+        .games-sync.is-error { color:var(--danger-light); white-space:normal; }
         @media (max-width:900px) { .games-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
         @media (max-width:650px) { .tabs-nav { overflow-x:auto; scrollbar-width:none; } .tabs-nav::-webkit-scrollbar { display:none; } .tab-btn { flex:0 0 auto; min-width:110px; } .games-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .game-card-info { padding:11px 11px 12px; } .game-card-info h2 { font-size:12px; min-height:54px; } .game-open { font-size:11px; } .games-toolbar { align-items:stretch; flex-direction:column; gap:9px; } .games-total { align-self:flex-end; } }
         @media (max-width:390px) { .games-grid { grid-template-columns:1fr; } .game-card-info h2 { min-height:0; font-size:14px; } }
@@ -1814,7 +1816,7 @@
 
 </style>
 </head>
-<body data-theme="light" class="">
+<body data-theme="dark" class="">
     <div class="splash-screen" id="splash-screen">
         <div class="splash-content">
             <img src="https://i.ibb.co/bgNnngJg/dfg.png" alt="dfg" class="splash-logo">
@@ -1894,7 +1896,7 @@
                     <img src="https://i.ibb.co/bgNnngJg/dfg.png" alt="dfg" class="hero-logo" loading="lazy">
 
                     <h1 class="hero-title">Библиотека звуковых команд</h1>
-                    <p class="hero-description">Выбирайте команды, копируйте и отправляйте в чат стрима.</p><div class="ny-count" id="nyCount">🎄 До 2027: <b class="tick">3</b><small>дн</small><b class="tick">03</b><small>ч</small><b class="tick">01</b><small>мин</small><b class="tick">49</b><small>сек</small></div>
+                    <p class="hero-description">Выбирайте команды, копируйте и отправляйте в чат стрима.</p><div class="ny-count" id="nyCount">🎄 До 2027: <b class="tick">2</b><small>дн</small><b class="tick">04</b><small>ч</small><b class="tick">24</b><small>мин</small><b class="tick">47</b><small>сек</small></div>
                     <div class="hero-badge" style="margin-top: 20px; margin-bottom: 0;"><i class="fas fa-bolt"></i><span id="commands-hero-price">500 БУСЕК за команду</span></div>
 
                     <div class="hero-stickers" role="group" aria-label="Стикеры с Цинтриботом">
@@ -1913,7 +1915,7 @@
             </div>
             <div class="tabs-wrap">
             <div class="tabs-nav" id="tabs-nav">
-                <div class="tab-indicator" id="tab-indicator" style="transform: translateX(1px); width: 385.328px;"></div>
+                <div class="tab-indicator" id="tab-indicator" style="transform: translateX(787.672px); width: 385.328px;"></div>
                 <button class="tab-btn active" data-tab="commands">
                     <i class="fas fa-microphone-alt"></i>
                     <span>Команды</span>
@@ -1960,7 +1962,7 @@
                     </div>
                 </section>
 
-                <div class="categories" id="categories-tabs" style=""></div>
+                <div class="categories" id="categories-tabs"></div>
 
                 <div class="commands-grid" id="commands-container"></div>
 
@@ -1994,956 +1996,830 @@
                 </section>
                 <div class="games-toolbar">
                     <label class="games-search-wrap" for="games-search"><i class="fas fa-search"></i><input id="games-search" type="search" placeholder="Найти игру..." autocomplete="off"></label>
-                    <span class="games-total" id="games-total">118 плейлистов</span>
+                    <span class="games-total" id="games-total">121 плейлист</span>
                 </div>
-                <div class="games-grid" id="games-grid">
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLDWC2W52Suow" target="_blank" rel="noopener noreferrer" data-game-title="mafia: definitive edition">
+                <div class="games-grid" id="games-grid"><a class="game-card" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/playlist?list=PLE-pxjVAvG1Y" data-playlist-id="PLE-pxjVAvG1Y" data-game-title="mafia ii definitive edition"><div class="game-thumb"><img loading="lazy" alt="Обложка плейлиста MAFIA II Definitive Edition" src="https://i.ytimg.com/vi/029g21qZmI8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAsgFeHfhQntfjN2d10i8sF-YG_Cg"><span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span><span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span></div><div class="game-card-info"><h2>MAFIA II Definitive Edition</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div></a><a class="game-card" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/playlist?list=PLIn_s74v3PNs" data-playlist-id="PLIn_s74v3PNs" data-game-title="⚙ machinarium ⚙"><div class="game-thumb"><img loading="lazy" alt="Обложка плейлиста ⚙ Machinarium ⚙" src="https://i.ytimg.com/vi/QJT3iOq0xKI/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCNM3Kkdg6uI4J2zzTD70hYlePY3Q"><span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span><span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span></div><div class="game-card-info"><h2>⚙ Machinarium ⚙</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div></a><a class="game-card" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/playlist?list=PLOVdJnRqEEWU" data-playlist-id="PLOVdJnRqEEWU" data-game-title="⚙ bioshock remastered ⚙"><div class="game-thumb"><img loading="lazy" alt="Обложка плейлиста ⚙ BioShock Remastered ⚙" src="https://i.ytimg.com/vi/zDsui0Xnoc8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLA-65Mlg1eoA72omeItDi5u5OagzA"><span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span><span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span></div><div class="game-card-info"><h2>⚙ BioShock Remastered ⚙</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div></a><a class="game-card" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/playlist?list=PLcUtevENF8EU" data-playlist-id="PLcUtevENF8EU" data-game-title="🐽adorable adventures 🐽"><div class="game-thumb"><img loading="lazy" alt="Обложка плейлиста 🐽Adorable Adventures 🐽" src="https://i.ytimg.com/vi/7mqsqmCwDo8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAL1VtDUDSeaYYLXUeLKWbh2n8hLw"><span class="game-video-count" data-count="1"><i class="fas fa-film"></i> 1 видео</span><span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span></div><div class="game-card-info"><h2>🐽Adorable Adventures 🐽</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div></a><a class="game-card" href="https://www.youtube.com/playlist?list=PLDWC2W52Suow" target="_blank" rel="noopener noreferrer" data-game-title="mafia: definitive edition" data-playlist-id="PLDWC2W52Suow">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/9s-rZ-P3p90/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAwUpeM8lJj0xNCmbxcIprz5Vb9Fw" alt="Обложка плейлиста Mafia: Definitive Edition" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Mafia: Definitive Edition</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLLB-nDxKqBzA" target="_blank" rel="noopener noreferrer" data-game-title="ghost buster: village">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLLB-nDxKqBzA" target="_blank" rel="noopener noreferrer" data-game-title="ghost buster: village" data-playlist-id="PLLB-nDxKqBzA">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/FICwkel-8sw/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDKk7f17hr8b73At7CyUQyxCznz_Q" alt="Обложка плейлиста Ghost Buster: Village" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 1 видео</span>
+                            <span class="game-video-count" data-count="1"><i class="fas fa-film"></i> 1 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Ghost Buster: Village</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLV4S399zh9cY" target="_blank" rel="noopener noreferrer" data-game-title="☢️s.t.a.l.k.e.r.2 : heart of chornobyl">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLV4S399zh9cY" target="_blank" rel="noopener noreferrer" data-game-title="☢️s.t.a.l.k.e.r.2 : heart of chornobyl" data-playlist-id="PLV4S399zh9cY">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/vi/hGq2VDrrt5Q/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBWttRN0TRfKyrObNvjK8n2z_4Ctw" alt="Обложка плейлиста ☢️S.T.A.L.K.E.R.2 : Heart of Chornobyl" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 8 видео</span>
+                            <img src="https://i.ytimg.com/vi/xk_XT4kK5PA/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBndLSO4UkyagTeRkBZXGnnqrBYyg" alt="Обложка плейлиста ☢️S.T.A.L.K.E.R.2 : Heart of Chornobyl" loading="lazy">
+                            <span class="game-video-count" data-count="16"><i class="fas fa-film"></i> 16 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>☢️S.T.A.L.K.E.R.2 : Heart of Chornobyl</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLMhpxdo7PrQc" target="_blank" rel="noopener noreferrer" data-game-title="silent hill: townfall">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLMhpxdo7PrQc" target="_blank" rel="noopener noreferrer" data-game-title="silent hill: townfall" data-playlist-id="PLMhpxdo7PrQc">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/Ep-TS5lB6-M/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLA3rHSKl6LnDUS4OQnVlrykBEe4Lg" alt="Обложка плейлиста Silent Hill: Townfall" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Silent Hill: Townfall</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLaBkl2SmJNFQ" target="_blank" rel="noopener noreferrer" data-game-title="ori and the blind forest">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLaBkl2SmJNFQ" target="_blank" rel="noopener noreferrer" data-game-title="ori and the blind forest" data-playlist-id="PLaBkl2SmJNFQ">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/IyGK4mfOnoY/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBpsGQTSpHr5mavVw4RNFMnjvkjzg" alt="Обложка плейлиста Ori and The Blind Forest" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Ori and The Blind Forest</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLOCXP302gNCM" target="_blank" rel="noopener noreferrer" data-game-title="s.t.a.l.k.e.r.: зов припяти">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLOCXP302gNCM" target="_blank" rel="noopener noreferrer" data-game-title="s.t.a.l.k.e.r.: зов припяти" data-playlist-id="PLOCXP302gNCM">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/F24vCsBS3qY/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDdvhaV1trtULTU0kbNwVu1zPor6w" alt="Обложка плейлиста S.T.A.L.K.E.R.: Зов Припяти" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 7 видео</span>
+                            <span class="game-video-count" data-count="7"><i class="fas fa-film"></i> 7 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>S.T.A.L.K.E.R.: Зов Припяти</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLI2wzDv39lCA" target="_blank" rel="noopener noreferrer" data-game-title="resonance: a plague tale legacy">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLI2wzDv39lCA" target="_blank" rel="noopener noreferrer" data-game-title="resonance: a plague tale legacy" data-playlist-id="PLI2wzDv39lCA">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/0lX93AjDsCo/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLADePsaLE_wVXOu4mSpMh4c046q5A" alt="Обложка плейлиста Resonance: A Plague Tale Legacy" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Resonance: A Plague Tale Legacy</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLB-YvH2NyDqY" target="_blank" rel="noopener noreferrer" data-game-title="a plague tale: requiem">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLB-YvH2NyDqY" target="_blank" rel="noopener noreferrer" data-game-title="a plague tale: requiem" data-playlist-id="PLB-YvH2NyDqY">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/9DtrUgSo4g8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDQMeVLYkmQ4wgsyBqXJf9ehP1nWQ" alt="Обложка плейлиста A Plague Tale: Requiem" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 5 видео</span>
+                            <span class="game-video-count" data-count="5"><i class="fas fa-film"></i> 5 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>A Plague Tale: Requiem</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLT0xBOQ2aYTw" target="_blank" rel="noopener noreferrer" data-game-title="dying light 2 stay human: reloaded edition">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLT0xBOQ2aYTw" target="_blank" rel="noopener noreferrer" data-game-title="dying light 2 stay human: reloaded edition" data-playlist-id="PLT0xBOQ2aYTw">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/c4KDgyxgzAA/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDgE87NVc2Ax-utMlqiF6E4-RnahA" alt="Обложка плейлиста Dying Light 2 Stay Human: Reloaded Edition" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Dying Light 2 Stay Human: Reloaded Edition</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLSGFi2iIFV8Y" target="_blank" rel="noopener noreferrer" data-game-title="the last of us">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLSGFi2iIFV8Y" target="_blank" rel="noopener noreferrer" data-game-title="the last of us" data-playlist-id="PLSGFi2iIFV8Y">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/flmjUaD3tyQ/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDtcWxVVn7WYrzRpOZrVcW_kUHS_w" alt="Обложка плейлиста THE LAST OF US" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 8 видео</span>
+                            <span class="game-video-count" data-count="8"><i class="fas fa-film"></i> 8 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>THE LAST OF US</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLaAv_jONOXxU" target="_blank" rel="noopener noreferrer" data-game-title="crysis remastered">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLaAv_jONOXxU" target="_blank" rel="noopener noreferrer" data-game-title="crysis remastered" data-playlist-id="PLaAv_jONOXxU">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/KpDDQPU4k1c/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBOT5-84IFkjXxxVV-zzbJfHkYM_g" alt="Обложка плейлиста Crysis Remastered" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Crysis Remastered</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLBLPiQWPavzU" target="_blank" rel="noopener noreferrer" data-game-title="forza horizon 5">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLBLPiQWPavzU" target="_blank" rel="noopener noreferrer" data-game-title="forza horizon 5" data-playlist-id="PLBLPiQWPavzU">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/iIZ1Irl7hJI/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBDXSQCU7PLyP9txhUDgWAESOF3mA" alt="Обложка плейлиста Forza Horizon 5" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Forza Horizon 5</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB9I94JAMgAOG-QpgHoi34d" target="_blank" rel="noopener noreferrer" data-game-title="clair obscur expedition 33 💫">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB9I94JAMgAOG-QpgHoi34d" target="_blank" rel="noopener noreferrer" data-game-title="clair obscur expedition 33 💫" data-playlist-id="PLNsodgEr-MlB9I94JAMgAOG-QpgHoi34d">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/BeMPXeXmmqk/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBTlSEtb_je1LoLYB2j1sN5cpDNGA" alt="Обложка плейлиста Clair Obscur Expedition 33 💫" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 9 видео</span>
+                            <span class="game-video-count" data-count="9"><i class="fas fa-film"></i> 9 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Clair Obscur Expedition 33 💫</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBaRerF2AwMvDJeonOZ9uv7" target="_blank" rel="noopener noreferrer" data-game-title="far cry new dawn 💞">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBaRerF2AwMvDJeonOZ9uv7" target="_blank" rel="noopener noreferrer" data-game-title="far cry new dawn 💞" data-playlist-id="PLNsodgEr-MlBaRerF2AwMvDJeonOZ9uv7">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/eLnt3CcYGPM/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBvAd3ZfADZY_bH1sju0mKcdoFAmw" alt="Обложка плейлиста Far Cry New Dawn 💞" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Far Cry New Dawn 💞</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAgInahvcWgev0QhyaCduJU" target="_blank" rel="noopener noreferrer" data-game-title="wolfenstein: эпоха перезапуска сюжета">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAgInahvcWgev0QhyaCduJU" target="_blank" rel="noopener noreferrer" data-game-title="wolfenstein: эпоха перезапуска сюжета" data-playlist-id="PLNsodgEr-MlAgInahvcWgev0QhyaCduJU">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/IK9zTu7Z5u0/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLB-hTxcc0-BawFK2Bwbq1wgSdrJGg" alt="Обложка плейлиста Wolfenstein: Эпоха перезапуска сюжета" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 11 видео</span>
+                            <span class="game-video-count" data-count="11"><i class="fas fa-film"></i> 11 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Wolfenstein: Эпоха перезапуска сюжета</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAI45WRdvmN4ANCGWQu3Q_P" target="_blank" rel="noopener noreferrer" data-game-title="call of duty 2 (2005)">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAI45WRdvmN4ANCGWQu3Q_P" target="_blank" rel="noopener noreferrer" data-game-title="call of duty 2 (2005)" data-playlist-id="PLNsodgEr-MlAI45WRdvmN4ANCGWQu3Q_P">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/EipE4kio6xU/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAblW5lzNSTiOG0NndJ20TD0sBCqg" alt="Обложка плейлиста Call of Duty 2 (2005)" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Call of Duty 2 (2005)</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD1vGJFqmDzdH6C7Yj0vc7Z" target="_blank" rel="noopener noreferrer" data-game-title="black mesa">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD1vGJFqmDzdH6C7Yj0vc7Z" target="_blank" rel="noopener noreferrer" data-game-title="black mesa" data-playlist-id="PLNsodgEr-MlD1vGJFqmDzdH6C7Yj0vc7Z">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/U7S6DEYeLNg/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDdVRBjB--84crF88dZtxrk1rWe3Q" alt="Обложка плейлиста BLACK MESA" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>BLACK MESA</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDonV9xpTfMUo3M2oQC4NIH" target="_blank" rel="noopener noreferrer" data-game-title="f.e.a.r. 2 project origin">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDonV9xpTfMUo3M2oQC4NIH" target="_blank" rel="noopener noreferrer" data-game-title="f.e.a.r. 2 project origin" data-playlist-id="PLNsodgEr-MlDonV9xpTfMUo3M2oQC4NIH">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/_HpDrWBMglc/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLArPW6l7VGlhm_Kan_sgKLDM8rq_A" alt="Обложка плейлиста F.E.A.R. 2 Project Origin" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>F.E.A.R. 2 Project Origin</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCi_YMAUgLXw7xRxwyMkMQN" target="_blank" rel="noopener noreferrer" data-game-title="doom eternal">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCi_YMAUgLXw7xRxwyMkMQN" target="_blank" rel="noopener noreferrer" data-game-title="doom eternal" data-playlist-id="PLNsodgEr-MlCi_YMAUgLXw7xRxwyMkMQN">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/vi/hCSoC8pbcdk/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLD8Zq9BDL9a23yWfe6P6O3qSqnHEA" alt="Обложка плейлиста Doom Eternal" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 5 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlCi_YMAUgLXw7xRxwyMkMQN/studio_square_thumbnail.jpg?sqp=CKXYztkG-oaymwEICKoDEPABSFqi85f_AwYIxbTf2AY=&amp;rs=AOn4CLCpyPwy2YWzyiIEktXHjhF_vQ6qiA" alt="Обложка плейлиста Doom Eternal" loading="lazy">
+                            <span class="game-video-count" data-count="5"><i class="fas fa-film"></i> 5 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Doom Eternal</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBGo031e1s_lR7n4Irb_lg4" target="_blank" rel="noopener noreferrer" data-game-title="resident evil requiem">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBGo031e1s_lR7n4Irb_lg4" target="_blank" rel="noopener noreferrer" data-game-title="resident evil requiem" data-playlist-id="PLNsodgEr-MlBGo031e1s_lR7n4Irb_lg4">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/EmDoF5ClfZY/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBXs_DJCNTFxCtExFsdDSfOg3gRig" alt="Обложка плейлиста Resident Evil Requiem" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Resident Evil Requiem</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDOPZ5Aq-73vB9XiOOAxZGc" target="_blank" rel="noopener noreferrer" data-game-title="madison | психологический хоррор">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDOPZ5Aq-73vB9XiOOAxZGc" target="_blank" rel="noopener noreferrer" data-game-title="madison | психологический хоррор" data-playlist-id="PLNsodgEr-MlDOPZ5Aq-73vB9XiOOAxZGc">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/gCPlKMdlMd8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAj9e65K7YtHfnieyyd3atFDEPnHg" alt="Обложка плейлиста MADiSON | Психологический хоррор" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>MADiSON | Психологический хоррор</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDMgZUz8yarlTmUkKG1JN2U" target="_blank" rel="noopener noreferrer" data-game-title="reanimal">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDMgZUz8yarlTmUkKG1JN2U" target="_blank" rel="noopener noreferrer" data-game-title="reanimal" data-playlist-id="PLNsodgEr-MlDMgZUz8yarlTmUkKG1JN2U">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/vi/xbDeUU53mI4/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCt2b1th-OGXxIA0vFYeDCOgyCOlg" alt="Обложка плейлиста REANIMAL" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <img src="https://i.ytimg.com/vi/OCk6mEURj9Q/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBHOfsKaEWX8F75N0QDOdMyWfcd4A" alt="Обложка плейлиста REANIMAL" loading="lazy">
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>REANIMAL</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDvyHjTtZ-sJnoteDogUEx-" target="_blank" rel="noopener noreferrer" data-game-title="mass effect legendary edition">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDvyHjTtZ-sJnoteDogUEx-" target="_blank" rel="noopener noreferrer" data-game-title="mass effect legendary edition" data-playlist-id="PLNsodgEr-MlDvyHjTtZ-sJnoteDogUEx-">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/xw3wTAcsoN4/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAqUx737HZv8UXpI21IhKuJUblQqg" alt="Обложка плейлиста MASS EFFECT LEGENDARY EDITION" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 16 видео</span>
+                            <span class="game-video-count" data-count="16"><i class="fas fa-film"></i> 16 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>MASS EFFECT LEGENDARY EDITION</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBYzx3NPcthiQAFRcqSYjZd" target="_blank" rel="noopener noreferrer" data-game-title="tom clancy’s the division 2">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBYzx3NPcthiQAFRcqSYjZd" target="_blank" rel="noopener noreferrer" data-game-title="tom clancy’s the division 2" data-playlist-id="PLNsodgEr-MlBYzx3NPcthiQAFRcqSYjZd">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/Hrmz8PaXJvk/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLChuA0eoENSl5EIr9GXks8GxaKphQ" alt="Обложка плейлиста Tom Clancy’s The Division 2" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 1 видео</span>
+                            <span class="game-video-count" data-count="1"><i class="fas fa-film"></i> 1 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Tom Clancy’s The Division 2</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBbgFMyYFdbF-wurY4dikLl" target="_blank" rel="noopener noreferrer" data-game-title="the evil within 2🩸">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBbgFMyYFdbF-wurY4dikLl" target="_blank" rel="noopener noreferrer" data-game-title="the evil within 2🩸" data-playlist-id="PLNsodgEr-MlBbgFMyYFdbF-wurY4dikLl">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/eLYLGumUAFQ/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLB0wtqFdDcgIeLaUH6n-dTTBAfRbA" alt="Обложка плейлиста THE EVIL WITHIN 2🩸" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 5 видео</span>
+                            <span class="game-video-count" data-count="5"><i class="fas fa-film"></i> 5 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>THE EVIL WITHIN 2🩸</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCs7Jjx5GKVRRn2Bd0f7kJ_" target="_blank" rel="noopener noreferrer" data-game-title="metro exodus i enhanced edition">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCs7Jjx5GKVRRn2Bd0f7kJ_" target="_blank" rel="noopener noreferrer" data-game-title="metro exodus i enhanced edition" data-playlist-id="PLNsodgEr-MlCs7Jjx5GKVRRn2Bd0f7kJ_">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlCs7Jjx5GKVRRn2Bd0f7kJ_/studio_square_thumbnail.jpg?sqp=COrukdgG-oaymwEICKoDEPABSFqi85f_AwYIi-njygY=&amp;rs=AOn4CLDbU79Rjr5gElbsHCRXVqEeJu5DCQ" alt="Обложка плейлиста METRO EXODUS I Enhanced Edition" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 9 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlCs7Jjx5GKVRRn2Bd0f7kJ_/studio_square_thumbnail.jpg?sqp=CIqyztkG-oaymwEICKoDEPABSFqi85f_AwYIi-njygY=&amp;rs=AOn4CLDAvDa3fRv1nttErIpS866cN44-7w" alt="Обложка плейлиста METRO EXODUS I Enhanced Edition" loading="lazy">
+                            <span class="game-video-count" data-count="9"><i class="fas fa-film"></i> 9 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>METRO EXODUS I Enhanced Edition</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDTwVhd_Ug7MweqSe1jveaG" target="_blank" rel="noopener noreferrer" data-game-title="🎄tmnt: shredder`s revenge 🎄 кооп с красотками">
-                        <div class="game-thumb">
-                            <img src="https://i.ytimg.com/vi/DHmQW1jpyBk/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDlSWGSHY3pYHdCedZhxG2TQEw-ow" alt="Обложка плейлиста 🎄TMNT: SHREDDER`S REVENGE 🎄 КООП с красотками" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 1 видео</span>
-                            <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
-                        </div>
-                        <div class="game-card-info"><h2>🎄TMNT: SHREDDER`S REVENGE 🎄 КООП с красотками</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAnW2NTPMDkbZXnEvQdp4Uj" target="_blank" rel="noopener noreferrer" data-game-title="metro: last light redux | хардкор">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAnW2NTPMDkbZXnEvQdp4Uj" target="_blank" rel="noopener noreferrer" data-game-title="metro: last light redux | хардкор" data-playlist-id="PLNsodgEr-MlAnW2NTPMDkbZXnEvQdp4Uj">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/lrgJpkj2ABI/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCVSuhztWk9Y_xn2rTLOq_Z-Y_6yQ" alt="Обложка плейлиста Metro: Last Light Redux | ХАРДКОР" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Metro: Last Light Redux | ХАРДКОР</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAu4krxnaasQgAII-AKki2i" target="_blank" rel="noopener noreferrer" data-game-title="f.e.a.r. первое прохождение">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAu4krxnaasQgAII-AKki2i" target="_blank" rel="noopener noreferrer" data-game-title="f.e.a.r. первое прохождение" data-playlist-id="PLNsodgEr-MlAu4krxnaasQgAII-AKki2i">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/FqrAi6oM4Pk/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLApY9EvCUwG1OSXwrXoLwbhJnhCnw" alt="Обложка плейлиста F.E.A.R. Первое прохождение" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>F.E.A.R. Первое прохождение</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlARC0I_uQ-0ovJ1TfgfX-lU" target="_blank" rel="noopener noreferrer" data-game-title="метро 2033 redux на хардкоре">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlARC0I_uQ-0ovJ1TfgfX-lU" target="_blank" rel="noopener noreferrer" data-game-title="метро 2033 redux на хардкоре" data-playlist-id="PLNsodgEr-MlARC0I_uQ-0ovJ1TfgfX-lU">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/eKXER-mVm8E/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCWrSlWEK0iSLtzAGBEF2bpM0ZtjA" alt="Обложка плейлиста МЕТРО 2033 REDUX на Хардкоре" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>МЕТРО 2033 REDUX на Хардкоре</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCplsfpuvyAvd_7b9mh__Cf" target="_blank" rel="noopener noreferrer" data-game-title="call of duty: modern warfare remastered">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCplsfpuvyAvd_7b9mh__Cf" target="_blank" rel="noopener noreferrer" data-game-title="call of duty: modern warfare remastered" data-playlist-id="PLNsodgEr-MlCplsfpuvyAvd_7b9mh__Cf">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/vpWLSXchTKg/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDwANLfaCSp-Nu3F0SUmsmrfNo7YQ" alt="Обложка плейлиста Call of Duty: Modern Warfare Remastered" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Call of Duty: Modern Warfare Remastered</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCvT8RnxulNbtapAqgb_l82" target="_blank" rel="noopener noreferrer" data-game-title="the evil within🩸">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCvT8RnxulNbtapAqgb_l82" target="_blank" rel="noopener noreferrer" data-game-title="the evil within🩸" data-playlist-id="PLNsodgEr-MlCvT8RnxulNbtapAqgb_l82">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlCvT8RnxulNbtapAqgb_l82/studio_square_thumbnail.jpg?sqp=CO3lkdgG-oaymwEICKoDEPABSFqi85f_AwYI5q-Q2AY=&amp;rs=AOn4CLASf1wzSx9ZxRl6v4ZfWjQ2a1lihA" alt="Обложка плейлиста THE EVIL WITHIN🩸" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlCvT8RnxulNbtapAqgb_l82/studio_square_thumbnail.jpg?sqp=CI2pztkG-oaymwEICKoDEPABSFqi85f_AwYI5q-Q2AY=&amp;rs=AOn4CLD1q4W1bZHrbsJWpp5wXkzegRyMJQ" alt="Обложка плейлиста THE EVIL WITHIN🩸" loading="lazy">
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>THE EVIL WITHIN🩸</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB-xzYbDziRnyI__JRmIHkG" target="_blank" rel="noopener noreferrer" data-game-title="outlast ii👻">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB-xzYbDziRnyI__JRmIHkG" target="_blank" rel="noopener noreferrer" data-game-title="outlast ii👻" data-playlist-id="PLNsodgEr-MlB-xzYbDziRnyI__JRmIHkG">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/B_ElB3btWfY/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDUGFdInStFINHAsrSOH4qWw7dNiQ" alt="Обложка плейлиста Outlast II👻" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Outlast II👻</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDIz3R2zZOf_Ji7bjmZnIpp" target="_blank" rel="noopener noreferrer" data-game-title="assassin's creed valhalla">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDIz3R2zZOf_Ji7bjmZnIpp" target="_blank" rel="noopener noreferrer" data-game-title="assassin's creed valhalla" data-playlist-id="PLNsodgEr-MlDIz3R2zZOf_Ji7bjmZnIpp">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/J5hmF_-XQLc/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAkO8Jp-8OtHlfRgPxMgklQX5PMZg" alt="Обложка плейлиста Assassin's Creed Valhalla" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 14 видео</span>
+                            <span class="game-video-count" data-count="14"><i class="fas fa-film"></i> 14 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Assassin's Creed Valhalla</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCXVKDzOzX-0pXWjjXX1Zyg" target="_blank" rel="noopener noreferrer" data-game-title="little nightmares iii 🌙">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCXVKDzOzX-0pXWjjXX1Zyg" target="_blank" rel="noopener noreferrer" data-game-title="little nightmares iii 🌙" data-playlist-id="PLNsodgEr-MlCXVKDzOzX-0pXWjjXX1Zyg">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/uDtizf5PVV8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLB8xQbP6qAGq3KcLYYZkqTFDEwwBA" alt="Обложка плейлиста Little Nightmares III 🌙" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Little Nightmares III 🌙</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAK1eCYS5fjkJ2bS1tkL8ZW" target="_blank" rel="noopener noreferrer" data-game-title="алан вейк 2🔦">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAK1eCYS5fjkJ2bS1tkL8ZW" target="_blank" rel="noopener noreferrer" data-game-title="алан вейк 2🔦" data-playlist-id="PLNsodgEr-MlAK1eCYS5fjkJ2bS1tkL8ZW">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlAK1eCYS5fjkJ2bS1tkL8ZW/studio_square_thumbnail.jpg?sqp=CLWHktgG-oaymwEICKoDEPABSFqi85f_AwYI8aGQ2AY=&amp;rs=AOn4CLC4vDqp00tbAwSmayRk6eBVLAfN1Q" alt="Обложка плейлиста Алан Вейк 2🔦" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 9 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlAK1eCYS5fjkJ2bS1tkL8ZW/studio_square_thumbnail.jpg?sqp=CNXKztkG-oaymwEICKoDEPABSFqi85f_AwYI8aGQ2AY=&amp;rs=AOn4CLB7jYLHY6a2fMQ_0Uefo0TdNCcJkg" alt="Обложка плейлиста Алан Вейк 2🔦" loading="lazy">
+                            <span class="game-video-count" data-count="9"><i class="fas fa-film"></i> 9 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Алан Вейк 2🔦</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBJuDAuI3JLpsGM24vCCtbl" target="_blank" rel="noopener noreferrer" data-game-title="indika">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBJuDAuI3JLpsGM24vCCtbl" target="_blank" rel="noopener noreferrer" data-game-title="indika" data-playlist-id="PLNsodgEr-MlBJuDAuI3JLpsGM24vCCtbl">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/RH3qrTCJ5rs/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLC7tbLjVsy_SshZMY85jWvQU6qMvg" alt="Обложка плейлиста Indika" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 1 видео</span>
+                            <span class="game-video-count" data-count="1"><i class="fas fa-film"></i> 1 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Indika</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlC3tyICOKTQRpNuAo6JnxHC" target="_blank" rel="noopener noreferrer" data-game-title="silent hill f">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlC3tyICOKTQRpNuAo6JnxHC" target="_blank" rel="noopener noreferrer" data-game-title="silent hill f" data-playlist-id="PLNsodgEr-MlC3tyICOKTQRpNuAo6JnxHC">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/56Oy_P3wg84/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLB9VQHXPTsPJi5QuJF5ay0DG4i4CA" alt="Обложка плейлиста Silent Hill f" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 5 видео</span>
+                            <span class="game-video-count" data-count="5"><i class="fas fa-film"></i> 5 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Silent Hill f</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCgl9MFFNO0UFgch0HkR7Ui" target="_blank" rel="noopener noreferrer" data-game-title="need for speed payback">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCgl9MFFNO0UFgch0HkR7Ui" target="_blank" rel="noopener noreferrer" data-game-title="need for speed payback" data-playlist-id="PLNsodgEr-MlCgl9MFFNO0UFgch0HkR7Ui">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/R2_MyMHmKx8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLA6SPbeU7YHhBdJBly2xbwgVo83Ig" alt="Обложка плейлиста Need for Speed Payback" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Need for Speed Payback</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDAqot_4_UqYL8C2DEOL7f1" target="_blank" rel="noopener noreferrer" data-game-title="ведьмак 3 некстген">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDAqot_4_UqYL8C2DEOL7f1" target="_blank" rel="noopener noreferrer" data-game-title="ведьмак 3 некстген" data-playlist-id="PLNsodgEr-MlDAqot_4_UqYL8C2DEOL7f1">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/56rLMALsKVE/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAE9iyLFe5yy2ZPqp6Wp6-8L6PhVw" alt="Обложка плейлиста Ведьмак 3 Некстген" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 33 видео</span>
+                            <span class="game-video-count" data-count="33"><i class="fas fa-film"></i> 33 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Ведьмак 3 Некстген</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBTbUlml6D7N90Lt5jxRwgu" target="_blank" rel="noopener noreferrer" data-game-title="far cry 4 🔪">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBTbUlml6D7N90Lt5jxRwgu" target="_blank" rel="noopener noreferrer" data-game-title="far cry 4 🔪" data-playlist-id="PLNsodgEr-MlBTbUlml6D7N90Lt5jxRwgu">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/jVZ7pUASeZ8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDsyMnjYvWddZ4ZAqvUrCKsDrl-Aw" alt="Обложка плейлиста Far Cry 4 🔪" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 8 видео</span>
+                            <span class="game-video-count" data-count="8"><i class="fas fa-film"></i> 8 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Far Cry 4 🔪</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBQTS8m4MIeorQ9DG9v1ezh" target="_blank" rel="noopener noreferrer" data-game-title="алан вейк 🔦">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBQTS8m4MIeorQ9DG9v1ezh" target="_blank" rel="noopener noreferrer" data-game-title="алан вейк 🔦" data-playlist-id="PLNsodgEr-MlBQTS8m4MIeorQ9DG9v1ezh">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/fhyaBtVw5iA/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBFGShBmy02KxTI_U2KjStWetAEUA" alt="Обложка плейлиста Алан Вейк 🔦" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Алан Вейк 🔦</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCom4MAP2MYdcQ7-c8Tr1xC" target="_blank" rel="noopener noreferrer" data-game-title="outlast">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCom4MAP2MYdcQ7-c8Tr1xC" target="_blank" rel="noopener noreferrer" data-game-title="outlast" data-playlist-id="PLNsodgEr-MlCom4MAP2MYdcQ7-c8Tr1xC">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/Y2HD_3B-hvk/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLD-FtF4LW1Im9Ctunk90VE2xwwjpQ" alt="Обложка плейлиста outlast" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>outlast</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlANPAQI1a5ktgQxaKByuZG6" target="_blank" rel="noopener noreferrer" data-game-title="far cry 3 🔪">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlANPAQI1a5ktgQxaKByuZG6" target="_blank" rel="noopener noreferrer" data-game-title="far cry 3 🔪" data-playlist-id="PLNsodgEr-MlANPAQI1a5ktgQxaKByuZG6">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/G_VoMZ743hw/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDlXWxA8zcfwwT9Gx-48LCL9iUV2g" alt="Обложка плейлиста Far Cry 3 🔪" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Far Cry 3 🔪</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlC8_ueAtTi2LkmVbJt4lWSi" target="_blank" rel="noopener noreferrer" data-game-title="euro truck simulator 2">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlC8_ueAtTi2LkmVbJt4lWSi" target="_blank" rel="noopener noreferrer" data-game-title="euro truck simulator 2" data-playlist-id="PLNsodgEr-MlC8_ueAtTi2LkmVbJt4lWSi">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/OmvA_vOyGvw/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAOWy-RHFnx7hIB3QgPuQzp8okoWQ" alt="Обложка плейлиста Euro Truck Simulator 2" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 12 видео</span>
+                            <span class="game-video-count" data-count="12"><i class="fas fa-film"></i> 12 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Euro Truck Simulator 2</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlC0QC7nVGDBpF2NzcRBgNcW" target="_blank" rel="noopener noreferrer" data-game-title="⭐call of duty: black ops⭐">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlC0QC7nVGDBpF2NzcRBgNcW" target="_blank" rel="noopener noreferrer" data-game-title="⭐call of duty: black ops⭐" data-playlist-id="PLNsodgEr-MlC0QC7nVGDBpF2NzcRBgNcW">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/f8MYAujT_Ic/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBDgjyPHnrZ0PjIHXO7bjRzmNm5zA" alt="Обложка плейлиста ⭐Call of Duty: Black Ops⭐" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>⭐Call of Duty: Black Ops⭐</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBlAS0PtdfjoeNjfsM_Dx9Y" target="_blank" rel="noopener noreferrer" data-game-title="⚔️elden ring⚔️">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBlAS0PtdfjoeNjfsM_Dx9Y" target="_blank" rel="noopener noreferrer" data-game-title="⚔️elden ring⚔️" data-playlist-id="PLNsodgEr-MlBlAS0PtdfjoeNjfsM_Dx9Y">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/dUeydPKuN8k/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCBYFLDU8Q3JqWrHSpc5nhnu9FnzA" alt="Обложка плейлиста ⚔️ELDEN RING⚔️" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 45 видео</span>
+                            <span class="game-video-count" data-count="45"><i class="fas fa-film"></i> 45 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>⚔️ELDEN RING⚔️</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlANvlx_ZS-F2Sme9Wi8snl1" target="_blank" rel="noopener noreferrer" data-game-title="dead space 3">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlANvlx_ZS-F2Sme9Wi8snl1" target="_blank" rel="noopener noreferrer" data-game-title="dead space 3" data-playlist-id="PLNsodgEr-MlANvlx_ZS-F2Sme9Wi8snl1">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/D2Y-MNw3oFw/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBBGcyyL0sxg9J2wzncHQ0dPQyZFA" alt="Обложка плейлиста Dead Space 3" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Dead Space 3</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDMCSvn11sI48i6Q_hDJAjF" target="_blank" rel="noopener noreferrer" data-game-title="red dead redemption 2🤠">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDMCSvn11sI48i6Q_hDJAjF" target="_blank" rel="noopener noreferrer" data-game-title="red dead redemption 2🤠" data-playlist-id="PLNsodgEr-MlDMCSvn11sI48i6Q_hDJAjF">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/QriUDPNUfUw/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBkCue3EVJKyzHwwsRjb3XP56fYaA" alt="Обложка плейлиста Red Dead Redemption 2🤠" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 14 видео</span>
+                            <span class="game-video-count" data-count="14"><i class="fas fa-film"></i> 14 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Red Dead Redemption 2🤠</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBXNpTDlIh0Z2MNo0xZiKac" target="_blank" rel="noopener noreferrer" data-game-title="alien isolation">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBXNpTDlIh0Z2MNo0xZiKac" target="_blank" rel="noopener noreferrer" data-game-title="alien isolation" data-playlist-id="PLNsodgEr-MlBXNpTDlIh0Z2MNo0xZiKac">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/VOKDfB5gzNE/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAMK5_DfNORwlmaGyqlHrj_F0k4RA" alt="Обложка плейлиста ALIEN ISOLATION" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>ALIEN ISOLATION</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBrKmtS0QdfbfJIKCS7vGx7" target="_blank" rel="noopener noreferrer" data-game-title="call of duty: wwii.">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBrKmtS0QdfbfJIKCS7vGx7" target="_blank" rel="noopener noreferrer" data-game-title="call of duty: wwii." data-playlist-id="PLNsodgEr-MlBrKmtS0QdfbfJIKCS7vGx7">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/Lh2PkxA5OHs/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBE-bVlxs9sfSeU9JjM4-as30OyUQ" alt="Обложка плейлиста Call of Duty: WWII." loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Call of Duty: WWII.</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBs_MWIg2ZZTVp28WLPq12a" target="_blank" rel="noopener noreferrer" data-game-title="☢️s.t.a.l.k.e.r.: зов припяти ☢️">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBs_MWIg2ZZTVp28WLPq12a" target="_blank" rel="noopener noreferrer" data-game-title="☢️s.t.a.l.k.e.r.: зов припяти ☢️" data-playlist-id="PLNsodgEr-MlBs_MWIg2ZZTVp28WLPq12a">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/uNkpF4lqTJ4/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLChnl3ss_VDpbXRBktixUnRusp34w" alt="Обложка плейлиста ☢️S.T.A.L.K.E.R.: Зов Припяти ☢️" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 7 видео</span>
+                            <span class="game-video-count" data-count="7"><i class="fas fa-film"></i> 7 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>☢️S.T.A.L.K.E.R.: Зов Припяти ☢️</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBOHMXzp4ZmSIbAFo9Cjy_Y" target="_blank" rel="noopener noreferrer" data-game-title="the last of us. part ii">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBOHMXzp4ZmSIbAFo9Cjy_Y" target="_blank" rel="noopener noreferrer" data-game-title="the last of us. part ii" data-playlist-id="PLNsodgEr-MlBOHMXzp4ZmSIbAFo9Cjy_Y">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/Vnubwv0x4zk/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCYXLWeFTAxYKFPzPDmo196X0gmOA" alt="Обложка плейлиста The Last of Us. PART II" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 16 видео</span>
+                            <span class="game-video-count" data-count="16"><i class="fas fa-film"></i> 16 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>The Last of Us. PART II</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDQR5CXagTj9DcW_PErUaMs" target="_blank" rel="noopener noreferrer" data-game-title="🎶 inzoi 🎶">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDQR5CXagTj9DcW_PErUaMs" target="_blank" rel="noopener noreferrer" data-game-title="🎶 inzoi 🎶" data-playlist-id="PLNsodgEr-MlDQR5CXagTj9DcW_PErUaMs">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/vtekl68RURs/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCmz4LSyx5JGqck9PIfvEZSoU2Jbg" alt="Обложка плейлиста 🎶 InZoi 🎶" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>🎶 InZoi 🎶</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCR3S9it8sStlByiZh4aBe8" target="_blank" rel="noopener noreferrer" data-game-title="little nightmares ii 🌙">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCR3S9it8sStlByiZh4aBe8" target="_blank" rel="noopener noreferrer" data-game-title="little nightmares ii 🌙" data-playlist-id="PLNsodgEr-MlCR3S9it8sStlByiZh4aBe8">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/PlRowhIL7-I/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDy95lHjWtsTHuTleUnX5YgkmbZwA" alt="Обложка плейлиста Little Nightmares II 🌙" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Little Nightmares II 🌙</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDreuobpJ5mJsUgavRyZDsw" target="_blank" rel="noopener noreferrer" data-game-title="ведьмак 2: убийцы королей">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDreuobpJ5mJsUgavRyZDsw" target="_blank" rel="noopener noreferrer" data-game-title="ведьмак 2: убийцы королей" data-playlist-id="PLNsodgEr-MlDreuobpJ5mJsUgavRyZDsw">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/gmk4877C_NE/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCQ095AW0nBW_GsvXesHtRdGg5uFw" alt="Обложка плейлиста Ведьмак 2: Убийцы королей" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 9 видео</span>
+                            <span class="game-video-count" data-count="9"><i class="fas fa-film"></i> 9 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Ведьмак 2: Убийцы королей</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDv6jAoBuCVRKqW4YFweB_Z" target="_blank" rel="noopener noreferrer" data-game-title="assаssin's creed 3 (iii) remastered">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDv6jAoBuCVRKqW4YFweB_Z" target="_blank" rel="noopener noreferrer" data-game-title="assаssin's creed 3 (iii) remastered" data-playlist-id="PLNsodgEr-MlDv6jAoBuCVRKqW4YFweB_Z">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/iedNDv8rCAA/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAtMq6XFavdJPWb6tYZy6TOWDgUfg" alt="Обложка плейлиста Assаssin's Creed 3 (III) Remastered" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 9 видео</span>
+                            <span class="game-video-count" data-count="9"><i class="fas fa-film"></i> 9 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Assаssin's Creed 3 (III) Remastered</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD14RlrX6IxdtiBMAt36vze" target="_blank" rel="noopener noreferrer" data-game-title="dead space 2">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD14RlrX6IxdtiBMAt36vze" target="_blank" rel="noopener noreferrer" data-game-title="dead space 2" data-playlist-id="PLNsodgEr-MlD14RlrX6IxdtiBMAt36vze">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/WOVYhDELT6U/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLC70XJQsgZF_9jq72UU-IuVV8wEyQ" alt="Обложка плейлиста Dead Space 2" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Dead Space 2</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBOnYYlPtjBSXN5xk9mNxFr" target="_blank" rel="noopener noreferrer" data-game-title="the medium">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBOnYYlPtjBSXN5xk9mNxFr" target="_blank" rel="noopener noreferrer" data-game-title="the medium" data-playlist-id="PLNsodgEr-MlBOnYYlPtjBSXN5xk9mNxFr">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/aSOFJGEVE00/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDU7Fu6EB0Mw-mA_yrCvIZyWnOCEw" alt="Обложка плейлиста The Medium" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 1 видео</span>
+                            <span class="game-video-count" data-count="1"><i class="fas fa-film"></i> 1 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>The Medium</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBGiFjvUvy4H1e7ipnomQSQ" target="_blank" rel="noopener noreferrer" data-game-title="marvel's spider-man remastered">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBGiFjvUvy4H1e7ipnomQSQ" target="_blank" rel="noopener noreferrer" data-game-title="marvel's spider-man remastered" data-playlist-id="PLNsodgEr-MlBGiFjvUvy4H1e7ipnomQSQ">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/tuv4F3c5tn8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDE9AezPpBzM_3hgXbEhnbxh5cWAg" alt="Обложка плейлиста Marvel's Spider-Man Remastered" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 7 видео</span>
+                            <span class="game-video-count" data-count="7"><i class="fas fa-film"></i> 7 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Marvel's Spider-Man Remastered</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAh5k-8A6mM07JiVtjyXTeF" target="_blank" rel="noopener noreferrer" data-game-title="☢️ s.t.a.l.k.e.r.: чистое небо. ☢️">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAh5k-8A6mM07JiVtjyXTeF" target="_blank" rel="noopener noreferrer" data-game-title="☢️ s.t.a.l.k.e.r.: чистое небо. ☢️" data-playlist-id="PLNsodgEr-MlAh5k-8A6mM07JiVtjyXTeF">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/-FDLtIjcfz4/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLC4k0cQEUz24cXzJMqGmNwAbPhgUw" alt="Обложка плейлиста ☢️ S.T.A.L.K.E.R.: Чистое небо. ☢️" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 17 видео</span>
+                            <span class="game-video-count" data-count="17"><i class="fas fa-film"></i> 17 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>☢️ S.T.A.L.K.E.R.: Чистое небо. ☢️</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCRmlFzNVAqmd5l8CCfVhFR" target="_blank" rel="noopener noreferrer" data-game-title="the outer worlds">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCRmlFzNVAqmd5l8CCfVhFR" target="_blank" rel="noopener noreferrer" data-game-title="the outer worlds" data-playlist-id="PLNsodgEr-MlCRmlFzNVAqmd5l8CCfVhFR">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/Mc68jbAO9iU/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLANI3YEHD1Ukd_ue8I_qY0Fn7D4iA" alt="Обложка плейлиста The Outer Worlds" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 10 видео</span>
+                            <span class="game-video-count" data-count="10"><i class="fas fa-film"></i> 10 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>The Outer Worlds</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB-GUfK6OBYlExzm5DyksNr" target="_blank" rel="noopener noreferrer" data-game-title="dead space 2008">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB-GUfK6OBYlExzm5DyksNr" target="_blank" rel="noopener noreferrer" data-game-title="dead space 2008" data-playlist-id="PLNsodgEr-MlB-GUfK6OBYlExzm5DyksNr">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/5-AxY0XiijE/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAsuq93an4SO4fzv9JO_x4vdqQIPw" alt="Обложка плейлиста Dead Space 2008" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Dead Space 2008</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD6munkZjxjKW67LNUbA6Hz" target="_blank" rel="noopener noreferrer" data-game-title="bramble the mountain king">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD6munkZjxjKW67LNUbA6Hz" target="_blank" rel="noopener noreferrer" data-game-title="bramble the mountain king" data-playlist-id="PLNsodgEr-MlD6munkZjxjKW67LNUbA6Hz">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/A45NO_wRZvw/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDYTss8h5_AbGJM2gR8sUf5zZEm9A" alt="Обложка плейлиста Bramble The Mountain King" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Bramble The Mountain King</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCDxT47jzhpDIUpEL8k9mko" target="_blank" rel="noopener noreferrer" data-game-title="☢️ s.t.a.l.k.e.r.: тень чернобыля. ☢️">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCDxT47jzhpDIUpEL8k9mko" target="_blank" rel="noopener noreferrer" data-game-title="☢️ s.t.a.l.k.e.r.: тень чернобыля. ☢️" data-playlist-id="PLNsodgEr-MlCDxT47jzhpDIUpEL8k9mko">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/7R7QjclKonc/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBSfkywuH59jA-Y8hg7p7v13LwXdA" alt="Обложка плейлиста ☢️ S.T.A.L.K.E.R.: Тень Чернобыля. ☢️" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 11 видео</span>
+                            <span class="game-video-count" data-count="11"><i class="fas fa-film"></i> 11 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>☢️ S.T.A.L.K.E.R.: Тень Чернобыля. ☢️</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDAjbJOnma15CtsOdDfBl_8" target="_blank" rel="noopener noreferrer" data-game-title="hogwarts legacy на русском!">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDAjbJOnma15CtsOdDfBl_8" target="_blank" rel="noopener noreferrer" data-game-title="hogwarts legacy на русском!" data-playlist-id="PLNsodgEr-MlDAjbJOnma15CtsOdDfBl_8">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/jl0MjUJ6KkQ/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBWx1MO3hzGx4I2dwvXVVfSSLSozA" alt="Обложка плейлиста Hogwarts Legacy на русском!" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Hogwarts Legacy на русском!</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCxo7Xy7DzODQ1n_LfywetF" target="_blank" rel="noopener noreferrer" data-game-title="resident evil village хард!">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCxo7Xy7DzODQ1n_LfywetF" target="_blank" rel="noopener noreferrer" data-game-title="resident evil village хард!" data-playlist-id="PLNsodgEr-MlCxo7Xy7DzODQ1n_LfywetF">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/we396hNpPDo/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLC6hveFmmc6XtY88wiVfVb4QbI_Vw" alt="Обложка плейлиста Resident Evil Village ХАРД!" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 7 видео</span>
+                            <span class="game-video-count" data-count="8"><i class="fas fa-film"></i> 8 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Resident Evil Village ХАРД!</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlC5295W7WOzw0u0Wb9lhZdv" target="_blank" rel="noopener noreferrer" data-game-title="little nightmares 🌙">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlC5295W7WOzw0u0Wb9lhZdv" target="_blank" rel="noopener noreferrer" data-game-title="little nightmares 🌙" data-playlist-id="PLNsodgEr-MlC5295W7WOzw0u0Wb9lhZdv">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/3AcTW_W2mxc/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDsl9tzTP49QeEk-7v5aMiCQEGOQA" alt="Обложка плейлиста Little Nightmares 🌙" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 5 видео</span>
+                            <span class="game-video-count" data-count="5"><i class="fas fa-film"></i> 5 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Little Nightmares 🌙</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlClQzdwbFixZt2EYRhAVeFA" target="_blank" rel="noopener noreferrer" data-game-title="assassin's creed: revelations">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlClQzdwbFixZt2EYRhAVeFA" target="_blank" rel="noopener noreferrer" data-game-title="assassin's creed: revelations" data-playlist-id="PLNsodgEr-MlClQzdwbFixZt2EYRhAVeFA">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/0X6kNsuy5LQ/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAiWjrhFyT4PdzlY9HKwn6zjHl_7w" alt="Обложка плейлиста Assassin's Creed: Revelations" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Assassin's Creed: Revelations</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD9OwVUPKQoBgRRGYnoXqSG" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 5">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD9OwVUPKQoBgRRGYnoXqSG" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 5" data-playlist-id="PLNsodgEr-MlD9OwVUPKQoBgRRGYnoXqSG">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/hHVL7a3Qwpw/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDM2mNCMWgk0TuN0TXSly-PDWReDg" alt="Обложка плейлиста Resident Evil 5" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Resident Evil 5</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCKlgOhkRlGlrnCNlndiGML" target="_blank" rel="noopener noreferrer" data-game-title="horizon zero dawn❤️‍ remastered">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCKlgOhkRlGlrnCNlndiGML" target="_blank" rel="noopener noreferrer" data-game-title="horizon zero dawn❤️‍ remastered" data-playlist-id="PLNsodgEr-MlCKlgOhkRlGlrnCNlndiGML">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/aDYikeBO1Ik/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCiY87V2JsmG7Yo3lGOM_rP2YjL6w" alt="Обложка плейлиста Horizon Zero Dawn❤️‍ Remastered" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 16 видео</span>
+                            <span class="game-video-count" data-count="16"><i class="fas fa-film"></i> 16 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Horizon Zero Dawn❤️‍ Remastered</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlClRjahZ8iqB3t-MWWnLFTt" target="_blank" rel="noopener noreferrer" data-game-title="need for speed (2015)">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlClRjahZ8iqB3t-MWWnLFTt" target="_blank" rel="noopener noreferrer" data-game-title="need for speed (2015)" data-playlist-id="PLNsodgEr-MlClRjahZ8iqB3t-MWWnLFTt">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/377QOuHjRow/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCDo4BtLrr-oDRvjGikoApac1dpTw" alt="Обложка плейлиста Need for Speed (2015)" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Need for Speed (2015)</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCVRUtmjeqzzU13jEMpKLes" target="_blank" rel="noopener noreferrer" data-game-title="silent hill 2 remake 💔">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCVRUtmjeqzzU13jEMpKLes" target="_blank" rel="noopener noreferrer" data-game-title="silent hill 2 remake 💔" data-playlist-id="PLNsodgEr-MlCVRUtmjeqzzU13jEMpKLes">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/lbpvcPhtV_o/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCFNdQ1JlP6rBoeLu0zpzigQFFghQ" alt="Обложка плейлиста SILENT HILL 2 REMAKE 💔" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 13 видео</span>
+                            <span class="game-video-count" data-count="13"><i class="fas fa-film"></i> 13 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>SILENT HILL 2 REMAKE 💔</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBt-1lICFyx0-ZT3x7cC1mY" target="_blank" rel="noopener noreferrer" data-game-title="❤ spiritfarer ❤">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBt-1lICFyx0-ZT3x7cC1mY" target="_blank" rel="noopener noreferrer" data-game-title="❤ spiritfarer ❤" data-playlist-id="PLNsodgEr-MlBt-1lICFyx0-ZT3x7cC1mY">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/nXQBJsgkoek/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLC8GzxBIU-fxyLHfwI8b7Ml_KSr6w" alt="Обложка плейлиста ❤ Spiritfarer ❤" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 19 видео</span>
+                            <span class="game-video-count" data-count="19"><i class="fas fa-film"></i> 19 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>❤ Spiritfarer ❤</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAf0jPsU7xBMriQ-QTWeLqQ" target="_blank" rel="noopener noreferrer" data-game-title="need for speed: carbon">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAf0jPsU7xBMriQ-QTWeLqQ" target="_blank" rel="noopener noreferrer" data-game-title="need for speed: carbon" data-playlist-id="PLNsodgEr-MlAf0jPsU7xBMriQ-QTWeLqQ">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/kXZOKqJ6Jic/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLD4w1Q4z-4Sf_k2HidFd-4gucrOXw" alt="Обложка плейлиста Need For Speed: Carbon" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Need For Speed: Carbon</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCH6T3MNgoUxzUUIErIINMH" target="_blank" rel="noopener noreferrer" data-game-title="cyberpunk 2077">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCH6T3MNgoUxzUUIErIINMH" target="_blank" rel="noopener noreferrer" data-game-title="cyberpunk 2077" data-playlist-id="PLNsodgEr-MlCH6T3MNgoUxzUUIErIINMH">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/AVnO1rklN4U/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDZabqcjqhVgqzj8z-lRZOM_9Rm7Q" alt="Обложка плейлиста Cyberpunk 2077" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 20 видео</span>
+                            <span class="game-video-count" data-count="20"><i class="fas fa-film"></i> 20 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Cyberpunk 2077</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDUKzI4ba_dYUfSsCK3bgU_" target="_blank" rel="noopener noreferrer" data-game-title="visage - психологический хоррор😱">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDUKzI4ba_dYUfSsCK3bgU_" target="_blank" rel="noopener noreferrer" data-game-title="visage - психологический хоррор😱" data-playlist-id="PLNsodgEr-MlDUKzI4ba_dYUfSsCK3bgU_">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/ysb0mxOfs9U/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCiEcuY3GUaHxP3zWUOSUmKkKq8NA" alt="Обложка плейлиста Visage - психологический хоррор😱" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Visage - психологический хоррор😱</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBxrBek9P-tk6dy3sNFyBnC" target="_blank" rel="noopener noreferrer" data-game-title="stray. пушистики в деле =)">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBxrBek9P-tk6dy3sNFyBnC" target="_blank" rel="noopener noreferrer" data-game-title="stray. пушистики в деле =)" data-playlist-id="PLNsodgEr-MlBxrBek9P-tk6dy3sNFyBnC">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/olD_39bq_jc/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAhUZLfsdSnBg_UdN2cxGo42zpVdQ" alt="Обложка плейлиста Stray. Пушистики в деле =)" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Stray. Пушистики в деле =)</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDiQWHZv84WKC1FKBjZ5wtC" target="_blank" rel="noopener noreferrer" data-game-title="days gone">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDiQWHZv84WKC1FKBjZ5wtC" target="_blank" rel="noopener noreferrer" data-game-title="days gone" data-playlist-id="PLNsodgEr-MlDiQWHZv84WKC1FKBjZ5wtC">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/6oo_W5_JjfQ/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCvy2HnZBs1rJ9qUxBkgJ3aZPk8IQ" alt="Обложка плейлиста Days Gone" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 20 видео</span>
+                            <span class="game-video-count" data-count="20"><i class="fas fa-film"></i> 20 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Days Gone</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCAapquxhkHMRn6buDiYifs" target="_blank" rel="noopener noreferrer" data-game-title="ведьмак 3 для начинающих игроков.">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCAapquxhkHMRn6buDiYifs" target="_blank" rel="noopener noreferrer" data-game-title="ведьмак 3 для начинающих игроков." data-playlist-id="PLNsodgEr-MlCAapquxhkHMRn6buDiYifs">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/AykTSZs4JeI/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDTriodbjBsLhuFdVbUQ-333uOq-w" alt="Обложка плейлиста Ведьмак 3 для начинающих игроков." loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 1 видео</span>
+                            <span class="game-video-count" data-count="1"><i class="fas fa-film"></i> 1 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Ведьмак 3 для начинающих игроков.</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBu9kH1HwnAvZa67O3a8E7P" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 3">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBu9kH1HwnAvZa67O3a8E7P" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 3" data-playlist-id="PLNsodgEr-MlBu9kH1HwnAvZa67O3a8E7P">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/vi/Y1lU32zFudY/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAoTSV4POPMbnZ8f-XQyEXxUyZGVg" alt="Обложка плейлиста Resident Evil 3" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <img src="https://i.ytimg.com/vi/vsKVGVeu47g/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAokIUKdxAOkkAeEoy9qI6cj24RPQ" alt="Обложка плейлиста Resident Evil 3" loading="lazy">
+                            <span class="game-video-count" data-count="7"><i class="fas fa-film"></i> 7 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Resident Evil 3</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDzFJIANlqxURQfxyIWNjWd" target="_blank" rel="noopener noreferrer" data-game-title="the quarry | первое прохождение |">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDzFJIANlqxURQfxyIWNjWd" target="_blank" rel="noopener noreferrer" data-game-title="the quarry | первое прохождение |" data-playlist-id="PLNsodgEr-MlDzFJIANlqxURQfxyIWNjWd">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/NJkzOBvc6z4/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAFu7auxgbVEa9tPQxD-SoSZDZFsQ" alt="Обложка плейлиста The Quarry | ПЕРВОЕ прохождение |" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>The Quarry | ПЕРВОЕ прохождение |</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBVp4_okAO60CpHtRXLdARd" target="_blank" rel="noopener noreferrer" data-game-title="🔻assassin’s creed: brotherhood🔺">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBVp4_okAO60CpHtRXLdARd" target="_blank" rel="noopener noreferrer" data-game-title="🔻assassin’s creed: brotherhood🔺" data-playlist-id="PLNsodgEr-MlBVp4_okAO60CpHtRXLdARd">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/SWUFFm0Lhts/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDp13RUWemHxB8d4X-c2iroudi2XA" alt="Обложка плейлиста 🔻Assassin’s Creed: Brotherhood🔺" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 10 видео</span>
+                            <span class="game-video-count" data-count="10"><i class="fas fa-film"></i> 10 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>🔻Assassin’s Creed: Brotherhood🔺</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDBwNMDt5-_95FV-QRi1YjI" target="_blank" rel="noopener noreferrer" data-game-title="beyond: two souls 👻">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDBwNMDt5-_95FV-QRi1YjI" target="_blank" rel="noopener noreferrer" data-game-title="beyond: two souls 👻" data-playlist-id="PLNsodgEr-MlDBwNMDt5-_95FV-QRi1YjI">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/M0aiaa2oniE/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBk3mCtPIuUNAnMzvPVfTgvy6THPQ" alt="Обложка плейлиста Beyond: Two Souls 👻" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Beyond: Two Souls 👻</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAKMadarfZtVCJpDg58hDtd" target="_blank" rel="noopener noreferrer" data-game-title="озвучка трейлеров">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAKMadarfZtVCJpDg58hDtd" target="_blank" rel="noopener noreferrer" data-game-title="озвучка трейлеров" data-playlist-id="PLNsodgEr-MlAKMadarfZtVCJpDg58hDtd">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/IgcZaoZhFC4/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDJZmtpwA3kpQxswOfzxCRVicdQLw" alt="Обложка плейлиста Озвучка трейлеров" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 1 видео</span>
+                            <span class="game-video-count" data-count="1"><i class="fas fa-film"></i> 1 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Озвучка трейлеров</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDosqBtQnUo0th5EtX5CoGb" target="_blank" rel="noopener noreferrer" data-game-title="the dark pictures anthology">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDosqBtQnUo0th5EtX5CoGb" target="_blank" rel="noopener noreferrer" data-game-title="the dark pictures anthology" data-playlist-id="PLNsodgEr-MlDosqBtQnUo0th5EtX5CoGb">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/6vP-4PTYN3A/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCTVTu7jzJkIaWGa3aUTx_N5nPhgA" alt="Обложка плейлиста The Dark Pictures Anthology" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 7 видео</span>
+                            <span class="game-video-count" data-count="7"><i class="fas fa-film"></i> 7 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>The Dark Pictures Anthology</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCuGfE6dg37izkPk9xvJp1w" target="_blank" rel="noopener noreferrer" data-game-title="🪓god of war🪓">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCuGfE6dg37izkPk9xvJp1w" target="_blank" rel="noopener noreferrer" data-game-title="🪓god of war🪓" data-playlist-id="PLNsodgEr-MlCuGfE6dg37izkPk9xvJp1w">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/Gi4o8aRbnjM/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDXmjZt7E9lg0a9rzP5uXRX6IHDGw" alt="Обложка плейлиста 🪓God of War🪓" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 17 видео</span>
+                            <span class="game-video-count" data-count="17"><i class="fas fa-film"></i> 17 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>🪓God of War🪓</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB6pMlhPkpwN5yNk4d4A55R" target="_blank" rel="noopener noreferrer" data-game-title="need for speed heat =)">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB6pMlhPkpwN5yNk4d4A55R" target="_blank" rel="noopener noreferrer" data-game-title="need for speed heat =)" data-playlist-id="PLNsodgEr-MlB6pMlhPkpwN5yNk4d4A55R">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/zzv1bcajPoU/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLD_5fF2H__yZwckEaHtPQoXZtbVWQ" alt="Обложка плейлиста Need for Speed Heat =)" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 1 видео</span>
+                            <span class="game-video-count" data-count="1"><i class="fas fa-film"></i> 1 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Need for Speed Heat =)</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBXeNLAA56PTACDg1UZpSgB" target="_blank" rel="noopener noreferrer" data-game-title="heavy rain">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBXeNLAA56PTACDg1UZpSgB" target="_blank" rel="noopener noreferrer" data-game-title="heavy rain" data-playlist-id="PLNsodgEr-MlBXeNLAA56PTACDg1UZpSgB">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/f1VtaFZZxs0/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLA8lIgFtQdU8Pl33uCu23pse007pw" alt="Обложка плейлиста Heavy Rain" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Heavy Rain</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlA9MJ0PM2L-lKaemKv_J-VO" target="_blank" rel="noopener noreferrer" data-game-title="it takes two =)">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlA9MJ0PM2L-lKaemKv_J-VO" target="_blank" rel="noopener noreferrer" data-game-title="it takes two =)" data-playlist-id="PLNsodgEr-MlA9MJ0PM2L-lKaemKv_J-VO">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/vi/JKC-8-NAcjo/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLC-_0o-krFJOxnvJTdngdhKhcB06w" alt="Обложка плейлиста It takes two =)" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <img src="https://i.ytimg.com/vi/W6mm2vkM95k/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCUPjIR_cmsnS8tRegJWDaOoz10yA" alt="Обложка плейлиста It takes two =)" loading="lazy">
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>It takes two =)</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB9h_0d90t0l_gt4JbCrbVu" target="_blank" rel="noopener noreferrer" data-game-title="hitman: absolution">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB9h_0d90t0l_gt4JbCrbVu" target="_blank" rel="noopener noreferrer" data-game-title="hitman: absolution" data-playlist-id="PLNsodgEr-MlB9h_0d90t0l_gt4JbCrbVu">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/Hl5I-VOvKzE/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLC6LCiY_ES-8OwUhdaJSvx1OKY3dA" alt="Обложка плейлиста Hitman: Absolution" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 5 видео</span>
+                            <span class="game-video-count" data-count="5"><i class="fas fa-film"></i> 5 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Hitman: Absolution</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBcbkUzNMqADpdyCYoAq9oN" target="_blank" rel="noopener noreferrer" data-game-title="alone in the dark">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBcbkUzNMqADpdyCYoAq9oN" target="_blank" rel="noopener noreferrer" data-game-title="alone in the dark" data-playlist-id="PLNsodgEr-MlBcbkUzNMqADpdyCYoAq9oN">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/8aYxrpEJ8ig/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDbatF5lmVdGxnMufcm7c6_tyMSlQ" alt="Обложка плейлиста Alone in the dark" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 4 видео</span>
+                            <span class="game-video-count" data-count="4"><i class="fas fa-film"></i> 4 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Alone in the dark</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBTJ8M1BDZP-92WSH4SHBfi" target="_blank" rel="noopener noreferrer" data-game-title="need for speed: most wanted">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBTJ8M1BDZP-92WSH4SHBfi" target="_blank" rel="noopener noreferrer" data-game-title="need for speed: most wanted" data-playlist-id="PLNsodgEr-MlBTJ8M1BDZP-92WSH4SHBfi">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/vi/SeB6wJ1SP6s/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDbJ5f68j50lSiZLkr8C0bpelNbTg" alt="Обложка плейлиста Need for Speed: Most Wanted" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 31 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlBTJ8M1BDZP-92WSH4SHBfi/studio_square_thumbnail.jpg?sqp=CObUztkG-oaymwEICKoDEPABSFqi85f_AwYI6KTf2AY=&amp;rs=AOn4CLC6WySgrw_yB3v5q2EkPKzQP-jdMg" alt="Обложка плейлиста Need for Speed: Most Wanted" loading="lazy">
+                            <span class="game-video-count" data-count="30"><i class="fas fa-film"></i> 30 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Need for Speed: Most Wanted</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAoU7JqVHGpVxH6RRdhN9nv" target="_blank" rel="noopener noreferrer" data-game-title="assassin’s creed ii">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAoU7JqVHGpVxH6RRdhN9nv" target="_blank" rel="noopener noreferrer" data-game-title="assassin’s creed ii" data-playlist-id="PLNsodgEr-MlAoU7JqVHGpVxH6RRdhN9nv">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/o4CpJOqXXuM/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBJugxlUfw5m_r6ADUezPve58vvgA" alt="Обложка плейлиста Assassin’s Creed II" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 16 видео</span>
+                            <span class="game-video-count" data-count="16"><i class="fas fa-film"></i> 16 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Assassin’s Creed II</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCK3ktoiZGbci8OMzYNpFGA" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 2 remake">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCK3ktoiZGbci8OMzYNpFGA" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 2 remake" data-playlist-id="PLNsodgEr-MlCK3ktoiZGbci8OMzYNpFGA">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/VMi4tZ19nuU/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLB5KK9DA1V2E4-E222hnQUoDYnGlw" alt="Обложка плейлиста Resident Evil 2 Remake" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 10 видео</span>
+                            <span class="game-video-count" data-count="10"><i class="fas fa-film"></i> 10 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Resident Evil 2 Remake</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBcRBwt8e-WZ8Wy-gUnxAad" target="_blank" rel="noopener noreferrer" data-game-title="как достать соседа">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBcRBwt8e-WZ8Wy-gUnxAad" target="_blank" rel="noopener noreferrer" data-game-title="как достать соседа" data-playlist-id="PLNsodgEr-MlBcRBwt8e-WZ8Wy-gUnxAad">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/3VCeG-f96cU/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCGadyPaoYT_ZJVjg3ICOqaXFUPXA" alt="Обложка плейлиста Как достать соседа" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Как достать соседа</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD8ak3XhpHpt2YrW4rnJOq9" target="_blank" rel="noopener noreferrer" data-game-title="assasin&quot;s creed. первая часть.">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD8ak3XhpHpt2YrW4rnJOq9" target="_blank" rel="noopener noreferrer" data-game-title="assasin&quot;s creed. первая часть." data-playlist-id="PLNsodgEr-MlD8ak3XhpHpt2YrW4rnJOq9">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/MhusJtyCC8U/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBiV1NjkmfWt9EqlTtsChImlutjfQ" alt="Обложка плейлиста Assasin&quot;s Creed. Первая часть." loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 9 видео</span>
+                            <span class="game-video-count" data-count="9"><i class="fas fa-film"></i> 9 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Assasin"s Creed. Первая часть.</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDpovuLAyR8u6SPzHVgyVVz" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 4 | remake">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDpovuLAyR8u6SPzHVgyVVz" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 4 | remake" data-playlist-id="PLNsodgEr-MlDpovuLAyR8u6SPzHVgyVVz">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlDpovuLAyR8u6SPzHVgyVVz/studio_square_thumbnail.jpg?sqp=CJWcktgG-oaymwEICKoDEPABSFqi85f_AwYI4LrcxAY=&amp;rs=AOn4CLAhVrGjuctwHpOWu6i_izYHOU4maw" alt="Обложка плейлиста Resident Evil 4 | Remake" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 21 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlDpovuLAyR8u6SPzHVgyVVz/studio_square_thumbnail.jpg?sqp=CLXfztkG-oaymwEICKoDEPABSFqi85f_AwYIxaCQ2QY=&amp;rs=AOn4CLD8LWqzxmkCNQ1h-L_Fu5720HBaXg" alt="Обложка плейлиста Resident Evil 4 | Remake" loading="lazy">
+                            <span class="game-video-count" data-count="21"><i class="fas fa-film"></i> 21 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Resident Evil 4 | Remake</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDbFEJ5ocwXUNwQLnPwTx6m" target="_blank" rel="noopener noreferrer" data-game-title="nfs 2 undergraund">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDbFEJ5ocwXUNwQLnPwTx6m" target="_blank" rel="noopener noreferrer" data-game-title="nfs 2 undergraund" data-playlist-id="PLNsodgEr-MlDbFEJ5ocwXUNwQLnPwTx6m">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/uWktEQm0q6I/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLD-jWzx5cyliBj_k6ojLjJpkxztFg" alt="Обложка плейлиста NFS 2 Undergraund" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 19 видео</span>
+                            <span class="game-video-count" data-count="18"><i class="fas fa-film"></i> 18 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>NFS 2 Undergraund</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBS05DbnEAozJqQTx39mcmS" target="_blank" rel="noopener noreferrer" data-game-title="the witcher. enhanced edition">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBS05DbnEAozJqQTx39mcmS" target="_blank" rel="noopener noreferrer" data-game-title="the witcher. enhanced edition" data-playlist-id="PLNsodgEr-MlBS05DbnEAozJqQTx39mcmS">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/JifRqXjm2g0/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLA5JFfSFfNFR4cQRvqlLAdJxBJYbw" alt="Обложка плейлиста The Witcher. Enhanced edition" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 26 видео</span>
+                            <span class="game-video-count" data-count="26"><i class="fas fa-film"></i> 26 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>The Witcher. Enhanced edition</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBF4BiJsCp1i5KvMgMcRk2z" target="_blank" rel="noopener noreferrer" data-game-title="dls shadow of rose. resident evil 8: village">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBF4BiJsCp1i5KvMgMcRk2z" target="_blank" rel="noopener noreferrer" data-game-title="dls shadow of rose. resident evil 8: village" data-playlist-id="PLNsodgEr-MlBF4BiJsCp1i5KvMgMcRk2z">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/L3QcasHGNzY/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCb7ZKIDTLrEiSnBt6j6pGBl4pVtg" alt="Обложка плейлиста DLS Shadow of ROSE. Resident Evil 8: Village" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 2 видео</span>
+                            <span class="game-video-count" data-count="2"><i class="fas fa-film"></i> 2 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>DLS Shadow of ROSE. Resident Evil 8: Village</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDIoazMyyUzk2Rnnzss_qg9" target="_blank" rel="noopener noreferrer" data-game-title="gwent. карточная игра онлайн.">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDIoazMyyUzk2Rnnzss_qg9" target="_blank" rel="noopener noreferrer" data-game-title="gwent. карточная игра онлайн." data-playlist-id="PLNsodgEr-MlDIoazMyyUzk2Rnnzss_qg9">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/H1-R9-uxLq8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBlmjzbmBRBYbHtqyuUEWcdIZBZlg" alt="Обложка плейлиста GWENT. Карточная игра онлайн." loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 19 видео</span>
+                            <span class="game-video-count" data-count="19"><i class="fas fa-film"></i> 19 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>GWENT. Карточная игра онлайн.</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCDwUluBcaMN7T-UBp4xAHX" target="_blank" rel="noopener noreferrer" data-game-title="metro exodus">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCDwUluBcaMN7T-UBp4xAHX" target="_blank" rel="noopener noreferrer" data-game-title="metro exodus" data-playlist-id="PLNsodgEr-MlCDwUluBcaMN7T-UBp4xAHX">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/7-gtADiLbOI/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAtNd2GzFeWzrH2cdrn4_wgazGWPg" alt="Обложка плейлиста METRO exodus" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 24 видео</span>
+                            <span class="game-video-count" data-count="24"><i class="fas fa-film"></i> 24 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>METRO exodus</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCQETBu4BdZSIX1gfo9kFsr" target="_blank" rel="noopener noreferrer" data-game-title="game shorts">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCQETBu4BdZSIX1gfo9kFsr" target="_blank" rel="noopener noreferrer" data-game-title="game shorts" data-playlist-id="PLNsodgEr-MlCQETBu4BdZSIX1gfo9kFsr">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/vi/O07gvpvcxEU/hqdefault.jpg?sqp=-oaymwExCOADEI4CSFryq4qpAyMIARUAAIhCGAHwAQH4Ac4FgAKACooCDAgAEAEYfyAaKCIwDw==&amp;rs=AOn4CLAZ0Ork5S77xcWgHmPPBL_u_k_6Vg" alt="Обложка плейлиста Game Shorts" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 30 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlCQETBu4BdZSIX1gfo9kFsr/studio_square_thumbnail.jpg?sqp=COvwztkG-oaymwEICKoDEPABSFqi85f_AwYI8s_O2QY=&amp;rs=AOn4CLAnqAOSfoOj-QVkxIngJu1rp7BU6g" alt="Обложка плейлиста Game Shorts" loading="lazy">
+                            <span class="game-video-count" data-count="92"><i class="fas fa-film"></i> 92 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fas fa-list"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Game Shorts</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCBTXvCNBH5gv30dhRQ4w4L" target="_blank" rel="noopener noreferrer" data-game-title="shadow of the tomb raider">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCBTXvCNBH5gv30dhRQ4w4L" target="_blank" rel="noopener noreferrer" data-game-title="shadow of the tomb raider" data-playlist-id="PLNsodgEr-MlCBTXvCNBH5gv30dhRQ4w4L">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/KPFLwUr74cE/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLArAzcVtGBhpPsAxrJPDtJpy876mQ" alt="Обложка плейлиста Shadow of the Tomb Raider" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 19 видео</span>
+                            <span class="game-video-count" data-count="19"><i class="fas fa-film"></i> 19 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Shadow of the Tomb Raider</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD17QrSFd-zQFuoHbPYeYPC" target="_blank" rel="noopener noreferrer" data-game-title="metro last light">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD17QrSFd-zQFuoHbPYeYPC" target="_blank" rel="noopener noreferrer" data-game-title="metro last light" data-playlist-id="PLNsodgEr-MlD17QrSFd-zQFuoHbPYeYPC">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/foLJlucKpfo/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLC_4GXsIUFYQWoB5fkRD3xz2HXs5A" alt="Обложка плейлиста Metro Last Light" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Metro Last Light</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBDalUxrgDX2m00oJQHpftf" target="_blank" rel="noopener noreferrer" data-game-title="phasmophobia/demonologist">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBDalUxrgDX2m00oJQHpftf" target="_blank" rel="noopener noreferrer" data-game-title="phasmophobia/demonologist" data-playlist-id="PLNsodgEr-MlBDalUxrgDX2m00oJQHpftf">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/Hab2n6-vhm4/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBYoc5-hoGXhuIJeJ5rEDxFRWJ-mA" alt="Обложка плейлиста Phasmophobia/Demonologist" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 3 видео</span>
+                            <span class="game-video-count" data-count="3"><i class="fas fa-film"></i> 3 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Phasmophobia/Demonologist</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCLOEYOZGW1RDmrgQmUwGm7" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 7: biohazard">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCLOEYOZGW1RDmrgQmUwGm7" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 7: biohazard" data-playlist-id="PLNsodgEr-MlCLOEYOZGW1RDmrgQmUwGm7">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/PV0pwUsrGM8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLCOavrWTDarWY70b7Jz_tPS-mHYJA" alt="Обложка плейлиста Resident Evil 7: Biohazard" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Resident Evil 7: Biohazard</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD6dvWQQiO2803-NpQg25xf" target="_blank" rel="noopener noreferrer" data-game-title="atomic heart">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD6dvWQQiO2803-NpQg25xf" target="_blank" rel="noopener noreferrer" data-game-title="atomic heart" data-playlist-id="PLNsodgEr-MlD6dvWQQiO2803-NpQg25xf">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/okEEjzeX_4U/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAUtbJ_ODW7_ojpr3YUfX2HwL2ccg" alt="Обложка плейлиста Atomic Heart" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 13 видео</span>
+                            <span class="game-video-count" data-count="13"><i class="fas fa-film"></i> 13 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Atomic Heart</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDLcFA3YgG03DwCgtPo0_fF" target="_blank" rel="noopener noreferrer" data-game-title="hogwarts legacy">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlDLcFA3YgG03DwCgtPo0_fF" target="_blank" rel="noopener noreferrer" data-game-title="hogwarts legacy" data-playlist-id="PLNsodgEr-MlDLcFA3YgG03DwCgtPo0_fF">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/EYd4hivculE/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLA4WtCfecAss6Tam98BjEF4TtWXdQ" alt="Обложка плейлиста Hogwarts Legacy" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 19 видео</span>
+                            <span class="game-video-count" data-count="18"><i class="fas fa-film"></i> 18 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Hogwarts Legacy</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB73lyJ6DguV_dMFgxh3Qgz" target="_blank" rel="noopener noreferrer" data-game-title="the sims 4. страна цинтрийки)">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlB73lyJ6DguV_dMFgxh3Qgz" target="_blank" rel="noopener noreferrer" data-game-title="the sims 4. страна цинтрийки)" data-playlist-id="PLNsodgEr-MlB73lyJ6DguV_dMFgxh3Qgz">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/baaMe5Kj0IM/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAdNy18ZCqaTOXS8SEr6O6O-2z6Kw" alt="Обложка плейлиста The Sims 4. Страна Цинтрийки)" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 39 видео</span>
+                            <span class="game-video-count" data-count="32"><i class="fas fa-film"></i> 32 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>The Sims 4. Страна Цинтрийки)</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAhMACDJyKTYAxO9muijE2M" target="_blank" rel="noopener noreferrer" data-game-title="metro 2033 redux">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAhMACDJyKTYAxO9muijE2M" target="_blank" rel="noopener noreferrer" data-game-title="metro 2033 redux" data-playlist-id="PLNsodgEr-MlAhMACDJyKTYAxO9muijE2M">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/Pk9I8SJVB98/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLDW_jkkDM_GKlEGD3AeGIqPFXCL4A" alt="Обложка плейлиста Metro 2033 Redux" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 6 видео</span>
+                            <span class="game-video-count" data-count="6"><i class="fas fa-film"></i> 6 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Metro 2033 Redux</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBT9XRLmouJpCFEuGMpsRkQ" target="_blank" rel="noopener noreferrer" data-game-title="uncharted 4: a thief’s end">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBT9XRLmouJpCFEuGMpsRkQ" target="_blank" rel="noopener noreferrer" data-game-title="uncharted 4: a thief’s end" data-playlist-id="PLNsodgEr-MlBT9XRLmouJpCFEuGMpsRkQ">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlBT9XRLmouJpCFEuGMpsRkQ/studio_square_thumbnail.jpg?sqp=CMSTktgG-oaymwEICKoDEPABSFqi85f_AwYItreQ2AY=&amp;rs=AOn4CLDdTP0xrJnL1x1DLglVfxFzORTbkQ" alt="Обложка плейлиста Uncharted 4: A Thief’s End" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 14 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlBT9XRLmouJpCFEuGMpsRkQ/studio_square_thumbnail.jpg?sqp=COTWztkG-oaymwEICKoDEPABSFqi85f_AwYItreQ2AY=&amp;rs=AOn4CLB2LN8o9hBjxhhJ8XrkBR-LxlsFQw" alt="Обложка плейлиста Uncharted 4: A Thief’s End" loading="lazy">
+                            <span class="game-video-count" data-count="14"><i class="fas fa-film"></i> 14 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Uncharted 4: A Thief’s End</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlA1hn0Y_50cnYv4zpBOfkN9" target="_blank" rel="noopener noreferrer" data-game-title="rise of the tomb raider">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlA1hn0Y_50cnYv4zpBOfkN9" target="_blank" rel="noopener noreferrer" data-game-title="rise of the tomb raider" data-playlist-id="PLNsodgEr-MlA1hn0Y_50cnYv4zpBOfkN9">
                         <div class="game-thumb">
                             <img src="https://i.ytimg.com/vi/yW18Nz6r8A4/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLAf90JVyh6DpFG4Bvk2eR5KVJnYgw" alt="Обложка плейлиста Rise of the Tomb Raider" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 14 видео</span>
+                            <span class="game-video-count" data-count="13"><i class="fas fa-film"></i> 13 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Rise of the Tomb Raider</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD2vVLorT3T7_UEw9LyfhZM" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 8: village">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlD2vVLorT3T7_UEw9LyfhZM" target="_blank" rel="noopener noreferrer" data-game-title="resident evil 8: village" data-playlist-id="PLNsodgEr-MlD2vVLorT3T7_UEw9LyfhZM">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlD2vVLorT3T7_UEw9LyfhZM/studio_square_thumbnail.jpg?sqp=COacktgG-oaymwEICKoDEPABSFqi85f_AwYI2beM2AY=&amp;rs=AOn4CLCyu_2KgZtmZYxwShomtjtM5Xf2nQ" alt="Обложка плейлиста Resident Evil 8: Village" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 8 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlD2vVLorT3T7_UEw9LyfhZM/studio_square_thumbnail.jpg?sqp=CIbgztkG-oaymwEICKoDEPABSFqi85f_AwYI2beM2AY=&amp;rs=AOn4CLDhuXdgItLp2mxUrPwArdcrFY38Sg" alt="Обложка плейлиста Resident Evil 8: Village" loading="lazy">
+                            <span class="game-video-count" data-count="8"><i class="fas fa-film"></i> 8 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Resident Evil 8: Village</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCR_eb7o8vr53xbGVSvMqEI" target="_blank" rel="noopener noreferrer" data-game-title="tomb raider. game of the year edition">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlCR_eb7o8vr53xbGVSvMqEI" target="_blank" rel="noopener noreferrer" data-game-title="tomb raider. game of the year edition" data-playlist-id="PLNsodgEr-MlCR_eb7o8vr53xbGVSvMqEI">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/vi/lnWADpNL64o/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&amp;rs=AOn4CLBN3INKpUyNHHikdvlZcgVRsXJCGw" alt="Обложка плейлиста Tomb Raider. Game of The Year Edition" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 10 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlCR_eb7o8vr53xbGVSvMqEI/studio_square_thumbnail.jpg?sqp=CPLgztkG-oaymwEICKoDEPABSFqi85f_AwYIu7TO2QY=&amp;rs=AOn4CLAsFqjnRffM5KQ9avzh9DF9XQJBQw" alt="Обложка плейлиста Tomb Raider. Game of The Year Edition" loading="lazy">
+                            <span class="game-video-count" data-count="10"><i class="fas fa-film"></i> 10 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Tomb Raider. Game of The Year Edition</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBA1XGkH2DK2DGUhZbBkmC5" target="_blank" rel="noopener noreferrer" data-game-title="detroit: become human">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlBA1XGkH2DK2DGUhZbBkmC5" target="_blank" rel="noopener noreferrer" data-game-title="detroit: become human" data-playlist-id="PLNsodgEr-MlBA1XGkH2DK2DGUhZbBkmC5">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlBA1XGkH2DK2DGUhZbBkmC5/studio_square_thumbnail.jpg?sqp=COOWktgG-oaymwEICKoDEPABSFqi85f_AwYI7OjjygY=&amp;rs=AOn4CLAL3kwjKW_0NmKbbf_ZXuKeOi5JyA" alt="Обложка плейлиста Detroit: Become Human" loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 7 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlBA1XGkH2DK2DGUhZbBkmC5/studio_square_thumbnail.jpg?sqp=CIPaztkG-oaymwEICKoDEPABSFqi85f_AwYI-bnf2AY=&amp;rs=AOn4CLA_rbrQM9Hro_sJe5KUHX0lz2MedQ" alt="Обложка плейлиста Detroit: Become Human" loading="lazy">
+                            <span class="game-video-count" data-count="7"><i class="fas fa-film"></i> 7 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>Detroit: Become Human</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                    <a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAR9lyD2rnhwTJkShu2i35w" target="_blank" rel="noopener noreferrer" data-game-title="a plague tale: innocence.">
+                    </a><a class="game-card" href="https://www.youtube.com/playlist?list=PLNsodgEr-MlAR9lyD2rnhwTJkShu2i35w" target="_blank" rel="noopener noreferrer" data-game-title="a plague tale: innocence." data-playlist-id="PLNsodgEr-MlAR9lyD2rnhwTJkShu2i35w">
                         <div class="game-thumb">
-                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlAR9lyD2rnhwTJkShu2i35w/studio_square_thumbnail.jpg?sqp=CIGcktgG-oaymwEICKoDEPABSFqi85f_AwYIxLKQ1AY=&amp;rs=AOn4CLCGvtjjgX12XrvuowxGeUSttAk-EA" alt="Обложка плейлиста A Plague Tale: Innocence." loading="lazy">
-                            <span class="game-video-count"><i class="fas fa-film"></i> 7 видео</span>
+                            <img src="https://i.ytimg.com/pl_c/PLNsodgEr-MlAR9lyD2rnhwTJkShu2i35w/studio_square_thumbnail.jpg?sqp=CKHfztkG-oaymwEICKoDEPABSFqi85f_AwYIxLKQ1AY=&amp;rs=AOn4CLBt988zYuelGWIiYVjPRqHNTAyCkw" alt="Обложка плейлиста A Plague Tale: Innocence." loading="lazy">
+                            <span class="game-video-count" data-count="7"><i class="fas fa-film"></i> 7 видео</span>
                             <span class="game-play" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                         </div>
                         <div class="game-card-info"><h2>A Plague Tale: Innocence.</h2><span class="game-open">Открыть плейлист <i class="fas fa-arrow-up-right-from-square"></i></span></div>
-                    </a>
-                </div>
+                    </a></div>
                 <p class="games-empty" id="games-empty" hidden="">Игры не найдены. Попробуйте изменить запрос.</p>
-                <p class="games-source">Плейлисты загружены с <a href="https://www.youtube.com/@Cintriyka/playlists" target="_blank" rel="noopener noreferrer">YouTube-канала Цинтрийки</a>.</p>
+                <p class="games-source">Плейлисты загружены с <a href="https://www.youtube.com/@Cintriyka/playlists" target="_blank" rel="noopener noreferrer">YouTube-канала Цинтрийки</a>.<span class="games-sync" id="games-sync" data-state="ok"> · обновлено в 19:31</span></p>
             </div>
 
         </div>
@@ -2960,7 +2836,7 @@
 
     <div class="notification" id="notification">
         <i class="fas fa-check-circle"></i>
-        <span id="notification-text">Стоимость изменена: 105 команд → 500 БУСЕК</span>
+        <span id="notification-text">Публикация отменена</span>
     </div>
 
     
@@ -3099,6 +2975,21 @@
                         "name": "!я один тупой",
                         "description": "Сталкер",
                         "cost": 500
+                },
+                {
+                        "name": "!хавать охота",
+                        "description": "Сталкер",
+                        "cost": 500
+                },
+                {
+                        "name": "!херачь их",
+                        "description": "Сталкер",
+                        "cost": 500
+                },
+                {
+                        "name": "!эх за душу",
+                        "description": "Сталкер",
+                        "cost": 500
                 }
         ],
         "👑 Мои": [
@@ -3160,6 +3051,11 @@
                 {
                         "name": "!стелс",
                         "description": "Скрытность",
+                        "cost": 500
+                },
+                {
+                        "name": "!у меня встал",
+                        "description": "",
                         "cost": 500
                 }
         ],
@@ -3265,13 +3161,13 @@
                         "cost": 500
                 },
                 {
-                        "name": "!pole чудес",
-                        "description": "При победе",
+                        "name": "!Корбен детка",
+                        "description": "",
                         "cost": 500
                 },
                 {
-                        "name": "!Корбен детка",
-                        "description": "",
+                        "name": "!поле чудес",
+                        "description": "При победе",
                         "cost": 500
                 }
         ],
@@ -3307,6 +3203,11 @@
                         "cost": 500
                 },
                 {
+                        "name": "!oh shit",
+                        "description": "",
+                        "cost": 500
+                },
+                {
                         "name": "!ты туда не ходи",
                         "description": "Джентельмены удачи",
                         "cost": 500
@@ -3328,6 +3229,26 @@
                 },
                 {
                         "name": "!ну нахер",
+                        "description": "",
+                        "cost": 500
+                },
+                {
+                        "name": "!да что ты несешь",
+                        "description": "",
+                        "cost": 500
+                },
+                {
+                        "name": "!нас наепали",
+                        "description": "",
+                        "cost": 500
+                },
+                {
+                        "name": "!так можно было",
+                        "description": "",
+                        "cost": 500
+                },
+                {
+                        "name": "!мы в дерьме",
                         "description": "",
                         "cost": 500
                 }
@@ -3410,6 +3331,26 @@
                 },
                 {
                         "name": "!10000 лет",
+                        "description": "",
+                        "cost": 500
+                },
+                {
+                        "name": "!я прошла",
+                        "description": "",
+                        "cost": 500
+                },
+                {
+                        "name": "!ибрагим",
+                        "description": "",
+                        "cost": 500
+                },
+                {
+                        "name": "!куета",
+                        "description": "",
+                        "cost": 500
+                },
+                {
+                        "name": "!ломал стекло",
                         "description": "",
                         "cost": 500
                 }
@@ -3644,7 +3585,7 @@
 /*DATA_SUFFERING_ITEMS_END*/
 
         /*DATA_META_START*/
-        let dataMeta = {"version":2,"updatedAt":"2026-12-28T15:58:10.533Z"};
+        let dataMeta = {"version":26,"updatedAt":"2026-12-29T14:35:22.929Z"};
 /*DATA_META_END*/
 
         const DRAFT_KEY = 'cintribot_data';
@@ -5754,7 +5695,6 @@
   const input = document.getElementById('games-search');
   const grid = document.getElementById('games-grid');
   if (!input || !grid) return;
-  const cards = [...grid.querySelectorAll('.game-card')];
   const count = document.getElementById('games-total');
   const empty = document.getElementById('games-empty');
   const plural = (n, forms) => {
@@ -5763,18 +5703,22 @@
     if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return forms[1];
     return forms[2];
   };
-  cards.forEach(card => {
+  // Подписи вида "3 videos" из статичной разметки приводим к "3 видео"
+  grid.querySelectorAll('.game-card').forEach(card => {
     const vc = card.querySelector('.game-video-count');
-    if (!vc) return;
+    if (!vc || vc.dataset.count != null) return;
     const m = vc.textContent.match(/\d+/);
     const n = m ? parseInt(m[0], 10) : 0;
+    vc.dataset.count = String(n);
     vc.innerHTML = '<i class="fas fa-film"></i> ' + n + ' видео';
   });
+  // Карточки каждый раз берём из DOM: после синхронизации с YouTube список меняется
   const update = () => {
+    const cards = grid.querySelectorAll('.game-card');
     const query = input.value.trim().toLocaleLowerCase('ru');
     let shown = 0;
     cards.forEach(card => {
-      const match = card.dataset.gameTitle.includes(query);
+      const match = !query || (card.dataset.gameTitle || '').includes(query);
       card.hidden = !match;
       if (match) shown++;
     });
@@ -5783,7 +5727,315 @@
     empty.hidden = shown !== 0;
   };
   input.addEventListener('input', update);
+  document.addEventListener('games:updated', update);
   update();
+})();
+</script>
+
+<script>
+/* Синхронизация раздела «Пройденные игры» с YouTube: список плейлистов канала
+   обновляется при каждой загрузке страницы (новые плейлисты, названия, обложки,
+   количество видео; удалённые/скрытые плейлисты убираются). Если все источники
+   недоступны, на странице остаётся статичный список из разметки. */
+(() => {
+  'use strict';
+
+  const CHANNEL_ID = 'UCSDkm-voZw22QWmYodmJL2w'; // YouTube-канал @Cintriyka
+  // Необязательно: ключ YouTube Data API v3 (лучше ограничить его HTTP-реферером сайта).
+  // Если ключ указан, используется официальный API, а зеркала — только как запасной вариант.
+  const YT_API_KEY = '';
+  // Публичные зеркала Invidious: работают без ключа и отдают данные с CORS
+  const INVIDIOUS_INSTANCES = [
+    'https://yt.chocolatemoo53.com',
+    'https://invidious.nerdvpn.de',
+    'https://invidious.tiekoetter.com',
+    'https://inv.nadeko.net'
+  ];
+  const REQUEST_TIMEOUT = 8000;
+  const MAX_PAGES = 40;
+
+  const grid = document.getElementById('games-grid');
+  const statusEl = document.getElementById('games-sync');
+  if (!grid) return;
+
+  const setStatus = (state, text, hint) => {
+    if (!statusEl) return;
+    statusEl.dataset.state = state;
+    statusEl.classList.toggle('is-error', state === 'error');
+    statusEl.textContent = text || '';
+    if (hint) statusEl.title = hint; else statusEl.removeAttribute('title');
+  };
+  const clockTime = () => new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+  const fetchJSON = async (url, signal) => {
+    const ctrl = new AbortController();
+    const abort = () => ctrl.abort();
+    if (signal) {
+      if (signal.aborted) ctrl.abort();
+      else signal.addEventListener('abort', abort, { once: true });
+    }
+    const timer = setTimeout(abort, REQUEST_TIMEOUT);
+    try {
+      const res = await fetch(url, {
+        cache: 'no-store',
+        credentials: 'omit',
+        signal: ctrl.signal,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+      if (signal) signal.removeEventListener('abort', abort);
+    }
+  };
+
+  // Приводим ответ любого источника к единому виду: { id, title, count, thumb }
+  const normalizePlaylists = (raw) => {
+    const seen = new Set();
+    const out = [];
+    for (const item of raw) {
+      if (!item) continue;
+      const id = String(item.playlistId || '').trim();
+      if (!/^[A-Za-z0-9_-]{10,}$/.test(id) || seen.has(id)) continue;
+      seen.add(id);
+      const title = String(item.title || '').replace(/\s+/g, ' ').trim() || 'Без названия';
+      const n = Number(item.videoCount);
+      const count = item.videoCount != null && item.videoCount !== '' && Number.isFinite(n)
+        ? Math.max(0, Math.floor(n))
+        : null;
+      const thumb = String(item.playlistThumbnail || '').trim();
+      out.push({ id, title, count, thumb: /^https:\/\//i.test(thumb) ? thumb : '' });
+    }
+    return out;
+  };
+
+  // --- YouTube Data API v3 (используется, только если указан YT_API_KEY) ---
+  const fetchFromYouTubeApi = async () => {
+    const raw = [];
+    let pageToken = '';
+    do {
+      const params = new URLSearchParams({
+        part: 'snippet,contentDetails',
+        channelId: CHANNEL_ID,
+        maxResults: '50',
+        key: YT_API_KEY
+      });
+      if (pageToken) params.set('pageToken', pageToken);
+      const data = await fetchJSON('https://www.googleapis.com/youtube/v3/playlists?' + params.toString(), null);
+      if (!data || !Array.isArray(data.items)) throw new Error('Некорректный ответ YouTube API');
+      data.items.forEach(item => {
+        const sn = item.snippet || {};
+        const thumbs = sn.thumbnails || {};
+        raw.push({
+          playlistId: item.id,
+          title: sn.title,
+          videoCount: item.contentDetails ? item.contentDetails.itemCount : null,
+          playlistThumbnail: (thumbs.high || thumbs.medium || thumbs.default || {}).url || '',
+          publishedAt: sn.publishedAt || ''
+        });
+      });
+      pageToken = data.nextPageToken || '';
+    } while (pageToken);
+    // Новые плейлисты — сверху (как в разделе «Плейлисты» на канале)
+    raw.sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
+    return normalizePlaylists(raw);
+  };
+
+  // --- Публичные зеркала Invidious (основной путь без API-ключа) ---
+  const invidiousUrl = (base, continuation) => {
+    const params = new URLSearchParams({ sort_by: 'newest', _: String(Date.now()) });
+    if (continuation) params.set('continuation', continuation);
+    return base + '/api/v1/channels/' + CHANNEL_ID + '/playlists?' + params.toString();
+  };
+  const invidiousPage = async (base, continuation, signal) => {
+    const data = await fetchJSON(invidiousUrl(base, continuation), signal);
+    if (!data || !Array.isArray(data.playlists)) throw new Error('Некорректный ответ зеркала');
+    return { items: data.playlists, continuation: typeof data.continuation === 'string' ? data.continuation : '' };
+  };
+  // Первую страницу спрашиваем у всех зеркал сразу и берём то, что ответит быстрее
+  const firstInvidiousPage = () => new Promise((resolve, reject) => {
+    const count = INVIDIOUS_INSTANCES.length;
+    if (!count) { reject(new Error('Нет доступных зеркал')); return; }
+    let pending = count;
+    let done = false;
+    const controllers = INVIDIOUS_INSTANCES.map(() => new AbortController());
+    INVIDIOUS_INSTANCES.forEach((base, i) => {
+      invidiousPage(base, '', controllers[i].signal).then(page => {
+        if (done) return;
+        done = true;
+        controllers.forEach((c, j) => { if (j !== i) c.abort(); });
+        resolve({ base, page });
+      }).catch(err => {
+        if (done) return;
+        if (--pending === 0) reject(err || new Error('Зеркала недоступны'));
+      });
+    });
+  });
+  const fetchAllFromInvidious = async (base) => {
+    let page = await invidiousPage(base, '', null);
+    const raw = [...page.items];
+    const seenTokens = new Set();
+    let pages = 1;
+    while (page.continuation && pages < MAX_PAGES && !seenTokens.has(page.continuation)) {
+      seenTokens.add(page.continuation);
+      page = await invidiousPage(base, page.continuation, null);
+      raw.push(...page.items);
+      pages++;
+    }
+    return normalizePlaylists(raw);
+  };
+  const fetchFromInvidious = async () => {
+    const { base, page } = await firstInvidiousPage();
+    const raw = [...page.items];
+    const seenTokens = new Set();
+    let cont = page.continuation;
+    let pages = 1;
+    try {
+      while (cont && pages < MAX_PAGES && !seenTokens.has(cont)) {
+        seenTokens.add(cont);
+        const next = await invidiousPage(base, cont, null);
+        raw.push(...next.items);
+        cont = next.continuation;
+        pages++;
+      }
+      return normalizePlaylists(raw);
+    } catch (err) {
+      // Зеркало отвалилось посреди пагинации — пробуем остальные целиком
+      for (const other of INVIDIOUS_INSTANCES) {
+        if (other === base) continue;
+        try { return await fetchAllFromInvidious(other); } catch (e) { /* пробуем следующее */ }
+      }
+      throw err;
+    }
+  };
+
+  const loadPlaylists = async () => {
+    let lastError = null;
+    if (YT_API_KEY) {
+      try {
+        const list = await fetchFromYouTubeApi();
+        if (list.length) return list;
+      } catch (err) { lastError = err; }
+    }
+    try {
+      const list = await fetchFromInvidious();
+      if (list.length) return list;
+    } catch (err) { lastError = err; }
+    throw lastError || new Error('Не удалось получить плейлисты');
+  };
+
+  // --- Отрисовка карточек ---
+  const cardId = (card) => {
+    if (card.dataset.playlistId) return card.dataset.playlistId;
+    try { return new URL(card.getAttribute('href'), location.href).searchParams.get('list') || ''; }
+    catch (e) { return ''; }
+  };
+  const thumbFor = (p) => p.thumb || 'https://i.ytimg.com/pl_c/' + encodeURIComponent(p.id) + '/studio_square_thumbnail.jpg';
+  const thumbPath = (url) => {
+    try { return new URL(url, location.href).pathname; } catch (e) { return url; }
+  };
+  const renderCount = (card, count) => {
+    const vc = card.querySelector('.game-video-count');
+    if (!vc) return;
+    if (count == null) { vc.hidden = true; return; }
+    vc.hidden = false;
+    vc.dataset.count = String(count);
+    vc.innerHTML = '<i class="fas fa-film"></i> ' + count + ' видео';
+  };
+  const fillCard = (card, p) => {
+    card.href = 'https://www.youtube.com/playlist?list=' + encodeURIComponent(p.id);
+    card.dataset.playlistId = p.id;
+    card.dataset.gameTitle = p.title.toLocaleLowerCase('ru');
+    const titleEl = card.querySelector('.game-card-info h2');
+    if (titleEl) titleEl.textContent = p.title;
+    const img = card.querySelector('.game-thumb img');
+    if (img) {
+      const next = thumbFor(p);
+      const nextPath = thumbPath(next);
+      img.alt = 'Обложка плейлиста ' + p.title;
+      const samePicture = img.getAttribute('src') && thumbPath(img.getAttribute('src')) === nextPath;
+      // Обычные обложки /vi/.../hqdefault.jpg не перезагружаем, если это та же картинка.
+      // А вот ссылки /pl_c/... подписаны (sqp=...) и протухают, поэтому их всегда берём свежие.
+      const signed = nextPath.indexOf('/pl_c/') !== -1;
+      if (!samePicture || signed) img.src = next;
+    }
+    renderCount(card, p.count);
+  };
+  const buildCard = (p) => {
+    const card = document.createElement('a');
+    card.className = 'game-card';
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    const thumb = document.createElement('div');
+    thumb.className = 'game-thumb';
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.alt = 'Обложка плейлиста ' + p.title;
+    img.src = thumbFor(p);
+    const count = document.createElement('span');
+    count.className = 'game-video-count';
+    const play = document.createElement('span');
+    play.className = 'game-play';
+    play.setAttribute('aria-hidden', 'true');
+    const playIcon = document.createElement('i');
+    playIcon.className = 'fab fa-youtube';
+    play.appendChild(playIcon);
+    thumb.append(img, count, play);
+    const info = document.createElement('div');
+    info.className = 'game-card-info';
+    const heading = document.createElement('h2');
+    heading.textContent = p.title;
+    const open = document.createElement('span');
+    open.className = 'game-open';
+    open.appendChild(document.createTextNode('Открыть плейлист '));
+    const openIcon = document.createElement('i');
+    openIcon.className = 'fas fa-arrow-up-right-from-square';
+    open.appendChild(openIcon);
+    info.append(heading, open);
+    card.append(thumb, info);
+    fillCard(card, p);
+    return card;
+  };
+  const applyPlaylists = (list) => {
+    const existing = new Map();
+    grid.querySelectorAll('.game-card').forEach(card => {
+      const id = cardId(card);
+      if (!id) return;
+      card.dataset.playlistId = id;
+      if (!existing.has(id)) existing.set(id, card);
+    });
+    // Защита от обрезанного/битого ответа: не даём ему стереть почти весь список
+    if (existing.size >= 4 && list.length < Math.ceil(existing.size / 2)) {
+      throw new Error('Ответ источника неполный');
+    }
+    const frag = document.createDocumentFragment();
+    list.forEach(p => {
+      let card = existing.get(p.id);
+      if (card) {
+        existing.delete(p.id);
+        fillCard(card, p);
+      } else {
+        card = buildCard(p);
+      }
+      frag.appendChild(card);
+    });
+    // Карточки, которых нет в свежем списке (плейлист удалён или скрыт), в frag не попадают
+    grid.replaceChildren(frag);
+    document.dispatchEvent(new CustomEvent('games:updated'));
+  };
+
+  (async () => {
+    setStatus('loading', ' · обновляем с YouTube…');
+    try {
+      const list = await loadPlaylists();
+      applyPlaylists(list);
+      setStatus('ok', ' · обновлено в ' + clockTime());
+    } catch (err) {
+      console.warn('[games-sync] Не удалось обновить плейлисты с YouTube:', err);
+      setStatus('error', ' · не удалось обновить, показан сохранённый список', err && err.message ? String(err.message) : '');
+    }
+  })();
 })();
 </script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5f9e271d88a2d68',t:'MTc5NTUzODczMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5f9e271d88a2d68',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a60a20f7bb1942ac',t:'MTc5NTcwOTA2NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a60a20f7bb1942ac',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;1954b47c125f43f8b4338b3c4f804e4f&quot;,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
@@ -6420,7 +6672,7 @@ html.ny-lite .ny-led-face{filter:none!important}
 @media(max-width:700px){.ny-led{right:auto;left:50%;width:90vw;top:70%;transform:translate(-50%,-50%)}html.ny-in .ny-led{opacity:.4}}
 @media(prefers-reduced-motion:reduce){.ny-led-face{transition:none}.ny-led-face.sw{animation:none}}
 </style>
-<div class="ny-led" aria-hidden="true"><div class="ny-led-face sw" id="nyLedFace" style="background-position: 0% 20%; --led: #1aff8c; transform: translate3d(-10.953%, 7.051%, 0px);"></div></div>
+<div class="ny-led" aria-hidden="true"><div class="ny-led-face sw" id="nyLedFace" style="background-position: 0% 20%; --led: #1aff8c; transform: translate3d(-10.066%, 7.905%, 0px);"></div></div>
 <script>
 (function(){
 'use strict';
